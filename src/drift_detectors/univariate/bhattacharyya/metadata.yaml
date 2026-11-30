@@ -33,4 +33,4 @@ output:
       description: "threshold, bins, metric name and sample sizes."
 
 references:
-  - "Bhattacharyya, A. (1943). On a measure of divergence between two statistical populations defined by their probability distributions. Bull. Calcutta Math. Soc. 35, 99-109."
+  - "Bhattacharyya, A. (1946). On a measure of divergence between two multinomial populations. Sankhya: The Indian Journal of Statistics 7(4), 401-406."

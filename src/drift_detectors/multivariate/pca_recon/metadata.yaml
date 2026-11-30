@@ -36,4 +36,4 @@ output:
       description: "Detector parameters and sample sizes."
 
 references:
-  - "Qahtan, A. A., Alharbi, B., Wang, S., & Zhang, X. (2015). A PCA-based change detection framework for multidimensional data streams. ACM SIGKDD, 935-944."
+  - "Jackson, J. E., & Mudholkar, G. S. (1979). Control procedures for residuals associated with principal component analysis. Technometrics 21(3), 341-349."

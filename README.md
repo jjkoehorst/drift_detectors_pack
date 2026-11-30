@@ -113,7 +113,7 @@ the catalogue without special-casing.
 | Hellinger | Univariate, distributional | batch | Hellinger, 1909 |
 | Total Variation | Univariate, distributional | batch | Levin & Peres, 2017 |
 | Chi-square | Univariate, distributional | batch | Pearson, 1900 |
-| Bhattacharyya | Univariate, distributional | batch | Bhattacharyya, 1943 |
+| Bhattacharyya | Univariate, distributional | batch | Bhattacharyya, 1946 |
 | Wasserstein-1 | Univariate, distributional | batch | Kantorovich, 1960 |
 | Cramer-von Mises | Univariate, distributional | batch | Anderson, 1962 |
 | ADWIN | Univariate, sequential | streaming | Bifet & Gavaldà, 2007 |

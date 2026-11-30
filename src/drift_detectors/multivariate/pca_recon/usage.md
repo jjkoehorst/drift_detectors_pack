@@ -1,5 +1,5 @@
 # PCA Reconstruction-Error Drift
-The **PCA Reconstruction-Error Drift** detector (Qahtan et al., 2015) is a *multivariate*, batch drift detector. It fits PCA on one half of the reference and compares the reconstruction-error distribution of the *held-out* reference half against the test set with a KS test. Inputs are 2-D arrays shaped `(n_samples, n_features)`: a *reference* set and a *test* set.
+The **PCA Reconstruction-Error Drift** detector (Jackson & Mudholkar, 1979) is a *multivariate*, batch drift detector. It fits PCA on one half of the reference and compares the reconstruction-error distribution of the *held-out* reference half against the test set with a KS test. Inputs are 2-D arrays shaped `(n_samples, n_features)`: a *reference* set and a *test* set.
 
 Using a held-out reference half removes the in-sample bias that would otherwise inflate false positives. The detector is especially sensitive to drift that falls **outside** the reference's principal subspace.
 

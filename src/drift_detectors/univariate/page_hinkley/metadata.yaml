@@ -37,3 +37,4 @@ output:
 
 references:
   - "Page, E. S. (1954). Continuous inspection schemes. Biometrika 41(1/2), 100-115."
+  - "Hinkley, D. V. (1971). Inference about the change-point from cumulative sum tests. Biometrika 58(3), 509-523."
