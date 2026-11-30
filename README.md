@@ -117,7 +117,7 @@ the catalogue without special-casing.
 | Wasserstein-1 | Univariate, distributional | batch | Kantorovich, 1960 |
 | Cramer-von Mises | Univariate, distributional | batch | Anderson, 1962 |
 | ADWIN | Univariate, sequential | streaming | Bifet & Gavaldà, 2007 |
-| Page-Hinkley | Univariate, sequential | streaming | Page, 1954 |
+| Page-Hinkley | Univariate, sequential | streaming | Page, 1954; Hinkley, 1971 |
 | HDDM-A | Univariate, sequential | streaming | Frías-Blanco et al., 2015 |
 | EDDM | Univariate, error-based | streaming | Baena-García et al., 2006 |
 | DDM | Univariate, error-based | streaming | Gama et al., 2004 |
@@ -129,7 +129,7 @@ the catalogue without special-casing.
 | MMD | Multivariate, kernel | batch | Gretton et al., 2012 |
 | MMD-linear | Multivariate, kernel | batch | Gretton et al., 2012 |
 | PCA-CD | Multivariate, projection | batch | Qahtan et al., 2015 |
-| PCA reconstruction | Multivariate, projection | batch | Qahtan et al., 2015 |
+| PCA reconstruction | Multivariate, projection | batch | Jackson & Mudholkar, 1979 |
 | KDQ-Tree | Multivariate, partition | batch | Dasu et al., 2006 |
 | Energy Distance | Multivariate, distance | batch | Székely & Rizzo, 2013 |
 | C2ST | Multivariate, classifier | batch | Lopez-Paz & Oquab, 2017 |
@@ -141,7 +141,8 @@ the catalogue without special-casing.
 ## Install
 
 ```bash
-pip install stamm-drift-detectors
+# from GitHub (the package is not on PyPI)
+pip install git+https://github.com/stamm-4m/drift_detectors_pack.git
 
 # from source, editable
 git clone https://github.com/stamm-4m/drift_detectors_pack.git
