@@ -63,7 +63,7 @@ output:
 
 references:
   - "Suarez, C. et al. (2026). STAMM: Soft sensor moniToring and mAintenance
-     framework for Machine learning Models. SoftwareX (under review)."
+     framework for Machine learning Models. SoftwareX 35, 102783."
   - "Bayram, F., Ahmed, B. S., Kassler, A. (2022). From concept drift to model
      degradation: an overview on performance-aware drift detectors.
      Knowledge-Based Systems 245, 108632."

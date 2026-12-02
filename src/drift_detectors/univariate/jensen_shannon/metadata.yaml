@@ -1,6 +1,6 @@
 name: "Jensen-Shannon divergence"
 acronym: "JensenShannon"
-version: "1.0"
+version: "1.1"
 type: "univariate"
 mode: "batch"
 input_kind: "signal"

@@ -7,7 +7,7 @@ from drift_detectors.utility._streaming import StreamingDetector
 class DDM(StreamingDetector):
     """Monitors the online error rate p and its std s. It records (p_min, s_min)
     at the minimum of p+s, warns when ``p+s >= p_min + 2*s_min`` and signals
-    drift when ``p+s >= p_min + 3*s_min``. Input is a binary error stream
+    drift when ``p+s >= p_min + drift_level*s_min`` (``drift_level=4`` by default). Input is a binary error stream
     (values > 0.5 are treated as errors)."""
 
     name = "ddm"

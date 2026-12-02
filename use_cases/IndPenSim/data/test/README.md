@@ -2,8 +2,9 @@
 
 The ten test batches used in the companion paper experiments. Each CSV
 contains the full per-minute trace of one batch (~1100 rows, 31 columns).
-The schema matches the upstream IndPenSim 100-batch dataset
-(`100_Batches_IndPenSim_V3.1.csv`).
+The columns are those of the upstream IndPenSim 100-batch dataset
+(`100_Batches_IndPenSim_V3.1.csv`), renamed to lower-case snake_case
+(for example `Fs` becomes `sugar_feed_rate`).
 
 ## Fault metadata
 

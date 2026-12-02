@@ -38,13 +38,13 @@ BATCH_COL = "Batch ID"
 # Fault windows read from the test batches (the actuator drops to its fault
 # value): substrate feed Fs about 76-92 h, aeration about 100-110 h
 FAULT_WINDOWS = {
-    91:  [("Fs",  76, 92)],
+    91:  [("Fs",  75, 95)],
     92:  [],
     93:  [],
     94:  [("Aer", 100, 110)],
-    95:  [("Fs",  76, 92)],
+    95:  [("Fs",  75, 95)],
     96:  [],
-    97:  [("Fs",  76, 92)],
+    97:  [("Fs",  75, 95)],
     98:  [],
     99:  [("Aer", 100, 110)],
     100: [("Aer", 100, 110)],
@@ -75,10 +75,10 @@ def main():
     for c in df.columns:
         df[c] = pd.to_numeric(df[c], errors="coerce")
 
-    batches = [91, 92, 93, 94, 95, 96, 97, 98, 99, 100]
-    fig, axes = plt.subplots(5, 2, figsize=(11, 13), sharex=True)
-    fig.suptitle("Per-batch input trajectories and fault windows on IndPenSim test batches 91-100",
-                 y=0.995, fontsize=11)
+    # Fig. 2 of the paper shows eight of the ten test batches (the
+    # near-in-control batches 92 and 93 are not shown)
+    batches = [91, 94, 95, 96, 97, 98, 99, 100]
+    fig, axes = plt.subplots(4, 2, figsize=(11, 10.5), sharex=True)
     colours = {"Aer": "tab:orange", "Fs": "tab:blue", "DO2": "tab:green"}
 
     for ax, b in zip(axes.flat, batches):

@@ -28,29 +28,27 @@ def load_metadata_for_class(detector_cls) -> dict[str, Any]:
 
 def get_metadata() -> dict[str, dict[str, Any]]:
     """
-    Recursively scan for 'metadata.yaml' files and return all detector metadata.
+    Scan the package and return the metadata of every detector.
 
-    Each detector lives in its own subfolder
-    and this function returns a dictionary 
-    keyed by relative detector path.
+    A folder is a detector only when it ships both ``detector.py`` and
+    ``metadata.yaml``; helper modules such as ``disagreement_metrics`` (the
+    plug-ins of MDM) are therefore not listed. The dictionary is keyed by the
+    detector folder name.
 
     Returns:
         Dict[str, Dict[str, Any]]: e.g. {
-            'univariate/ks': {...},
-            'multivariate/mmd': {...},
+            'ks': {...},
+            'mmd': {...},
         }
     """
     metadata_dict = {}
 
-    for file in root_dir.rglob("metadata.yaml"):
-        try:
-            with file.open("r", encoding="utf-8") as f:
-                data = yaml.safe_load(f) or {}
-
-            metadata_dict[file.parent.name  ] = data
-
-        except Exception:
-            pass
+    for file in sorted(root_dir.rglob("metadata.yaml")):
+        if not (file.parent / "detector.py").exists():
+            continue
+        with file.open("r", encoding="utf-8") as f:
+            data = yaml.safe_load(f) or {}
+        metadata_dict[file.parent.name] = data
 
     return metadata_dict
 

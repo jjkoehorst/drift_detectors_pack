@@ -22,11 +22,13 @@ parameters:
   k_neighbors:
     description: "Number of nearest neighbors used for defining local neighborhoods."
   ks_method:
-    description: "Method used in the KS test (e.g., 'asymp', 'exact', or 'auto')."
+    description: >
+      Kept for backward compatibility; it has no effect. The KS p-value of
+      each neighbourhood always uses the asymptotic distribution.
   alpha:
     description: >
       Significance threshold for the p-value of a neighborhood.
-      A lower alpha increases sensitivity to subtle changes.
+      A higher alpha flags more neighbourhoods, so it increases sensitivity to subtle changes.
   score_threshold:
     description: >
       Drift is flagged when the proportion of neighborhoods with p-value below

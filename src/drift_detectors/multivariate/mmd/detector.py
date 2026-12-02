@@ -37,8 +37,9 @@ class MMD(DriftDetector):
         self._test_buffer: list = []
 
     @staticmethod
-    def _median_heuristic_gamma(X: np.ndarray, Y: np.ndarray, max_samples: int = 500) -> float:
-        rng = np.random.default_rng(0)
+    def _median_heuristic_gamma(X: np.ndarray, Y: np.ndarray, max_samples: int = 500,
+                                seed: int = 0) -> float:
+        rng = np.random.default_rng(seed)
         XY = np.vstack([np.atleast_2d(X), np.atleast_2d(Y)])
         if len(XY) > max_samples:
             idx = rng.choice(len(XY), size=max_samples, replace=False)
@@ -72,7 +73,8 @@ class MMD(DriftDetector):
         threshold = threshold if threshold is not None else self.threshold
 
         if isinstance(gamma, str) and gamma == "median":
-            gamma = self._median_heuristic_gamma(np.atleast_2d(ref), np.atleast_2d(test))
+            gamma = self._median_heuristic_gamma(np.atleast_2d(ref), np.atleast_2d(test),
+                                                 seed=self.seed)
 
         ref = np.atleast_2d(np.asarray(ref, dtype=float))
         test = np.atleast_2d(np.asarray(test, dtype=float))

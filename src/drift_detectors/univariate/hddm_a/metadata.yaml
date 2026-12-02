@@ -1,6 +1,6 @@
 name: "Hoeffding Drift Detection Method (A-test)"
 acronym: "HDDM-A"
-version: "1.0"
+version: "1.1"
 type: "univariate"
 mode: "streaming"
 input_kind: "error"

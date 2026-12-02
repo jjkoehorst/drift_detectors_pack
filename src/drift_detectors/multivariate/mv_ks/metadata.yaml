@@ -36,4 +36,5 @@ output:
       description: "Detector parameters and sample sizes."
 
 references:
+  - "Cuesta-Albertos, J. A., del Barrio, E., Fraiman, R., & Matran, C. (2007). The random projection method in goodness of fit for functional data. Computational Statistics & Data Analysis 51(10), 4814-4831."
   - "Cuesta-Albertos, J. A., Fraiman, R., & Ransford, T. (2007). A sharp form of the Cramer-Wold theorem. J. Theoretical Probability 20, 201-209."

@@ -35,6 +35,7 @@ HERE = Path(__file__).resolve().parent
 CASE = HERE.parent
 REPO = CASE.parent.parent
 sys.path.insert(0, str(REPO))
+sys.path.insert(0, str(REPO / "src"))
 
 from drift_detectors import ModelDisagreementMetric  # noqa: E402
 from use_cases.IndPenSim.experiments.registry_models import FEATURES, load_all  # noqa: E402

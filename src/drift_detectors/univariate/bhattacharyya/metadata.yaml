@@ -1,6 +1,6 @@
 name: "Bhattacharyya distance"
 acronym: "Bhattacharyya"
-version: "1.0"
+version: "1.1"
 type: "univariate"
 mode: "batch"
 input_kind: "signal"
