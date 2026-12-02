@@ -83,6 +83,13 @@ class HDDM_A(DriftDetector):
             return float("inf")
         return float(np.sqrt(np.log(1.0 / conf) / (2.0 * n)))
 
+    @staticmethod
+    def _diff_bound(n_x: int, n_cut: int, conf: float) -> float:
+        """Hoeffding bound for the difference between the mean of all ``n_x``
+        observations and the mean of the prefix of ``n_cut`` observations."""
+        m = (n_x - n_cut) / (n_cut * n_x)
+        return float(np.sqrt(m / 2.0 * np.log(1.0 / conf)))
+
     # -------------------------------------------------------------------- main
     def calculate(
         self,
@@ -142,21 +149,15 @@ class HDDM_A(DriftDetector):
                     - self._hoeffding_bound(self._n_cut_dec, drift_conf)):
                 self._n_cut_dec, self._sum_cut_dec = n_x, self._sum_total
 
-            def _bound(n_cut: int, conf: float) -> float:
-                # Hoeffding bound for the difference between the mean of all
-                # observations and the mean of the prefix up to the cut point
-                m = (n_x - n_cut) / (n_cut * n_x)
-                return float(np.sqrt(m / 2.0 * np.log(1.0 / conf)))
-
             fired = warned = False
             if self._n_cut < n_x:
                 gap = mean_x - self._sum_cut / self._n_cut
-                fired |= gap > _bound(self._n_cut, drift_conf)
-                warned |= gap > _bound(self._n_cut, warn_conf)
+                fired |= gap > self._diff_bound(n_x, self._n_cut, drift_conf)
+                warned |= gap > self._diff_bound(n_x, self._n_cut, warn_conf)
             if self._two_sided and self._n_cut_dec < n_x:
                 gap = self._sum_cut_dec / self._n_cut_dec - mean_x
-                fired |= gap > _bound(self._n_cut_dec, drift_conf)
-                warned |= gap > _bound(self._n_cut_dec, warn_conf)
+                fired |= gap > self._diff_bound(n_x, self._n_cut_dec, drift_conf)
+                warned |= gap > self._diff_bound(n_x, self._n_cut_dec, warn_conf)
 
             if fired:
                 drift = True

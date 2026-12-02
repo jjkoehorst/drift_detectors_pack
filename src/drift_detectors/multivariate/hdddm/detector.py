@@ -12,7 +12,7 @@ class HDDDM(DriftDetector):
     """Per-feature histogram Hellinger distance, averaged over features. Bounded
     [0, 1]; 0 = identical marginals, 1 = disjoint. Multivariate, batch."""
 
-    def __init__(self, reference_data: np.ndarray = None, threshold: float = 0.2,
+    def __init__(self, reference_data: np.ndarray | None = None, threshold: float = 0.2,
                  bins: int = 20, online: bool = False):
         super().__init__(reference_data=reference_data, online=online)
         self.threshold = float(threshold)

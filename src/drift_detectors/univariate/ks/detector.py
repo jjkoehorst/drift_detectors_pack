@@ -15,7 +15,7 @@ class KS(DriftDetector):
     """
 
     def __init__(self,
-                 reference_data: np.ndarray = None,
+                 reference_data: np.ndarray | None = None,
                  alpha: float = 0.05,
                  online: bool = False):
         """
@@ -33,7 +33,7 @@ class KS(DriftDetector):
 
     def calculate(self,
                   test_data: np.ndarray,
-                  reference_data: np.ndarray = None,
+                  reference_data: np.ndarray | None = None,
                   alpha: float | None = None) -> ScoreDriftResult:
         """
         Compare reference and test data using the two-sample KS test.

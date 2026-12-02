@@ -31,6 +31,22 @@ Each detector receives the kind of data declared by `input_kind` in its
 detectors are first fed the reference window and then the test window, so the
 alarm rate and the detection delay refer to the test window only.
 
+## Data
+
+The data of the first random seed of every scenario are in `data/`, one CSV
+per scenario (`<scenario>_seed000.csv`, 2000 rows: 1000 reference and 1000
+test samples). Columns: `window` (reference or test), `t` (sample index),
+`x0`..`x4` (inputs), `y` (target), `pred_1`..`pred_4` (the four co-deployed
+models) and `error` (1 when the absolute error of the mean prediction is
+larger than 1). All the data used for the results (100 seeds) are
+reproducible from the seeds and can be written with:
+
+```bash
+python -m examples.synthetic_drift.synthetic_drift --seeds 100 --export-data data_all/
+```
+
+(about 150 MB, so they are not stored in the repository).
+
 ## Run
 
 From the repository root (only NumPy and PyYAML are needed):

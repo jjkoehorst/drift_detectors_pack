@@ -16,7 +16,7 @@ class HistDistanceDetector(DriftDetector):
     name: str = "abstract"
     default_threshold: float = 0.1
 
-    def __init__(self, reference_data: np.ndarray = None, threshold: float | None = None,
+    def __init__(self, reference_data: np.ndarray | None = None, threshold: float | None = None,
                  bins: int = 20, epsilon: float = 1e-8, online: bool = False):
         super().__init__(reference_data=reference_data, online=online)
         self._threshold = self.default_threshold if threshold is None else float(threshold)
@@ -30,7 +30,7 @@ class HistDistanceDetector(DriftDetector):
     def _score(self, ref: np.ndarray, test: np.ndarray) -> float:
         raise NotImplementedError
 
-    def calculate(self, test_data: np.ndarray, reference_data: np.ndarray = None,
+    def calculate(self, test_data: np.ndarray, reference_data: np.ndarray | None = None,
                   threshold: float | None = None) -> ScoreDriftResult:
         ref = reference_data if reference_data is not None else self._reference_data
         if ref is None:

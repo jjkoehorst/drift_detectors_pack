@@ -19,7 +19,7 @@ class MMDLinear(DriftDetector):
     one-sided p-value of z = mean(h) / (std(h) / sqrt(len(h))) is below
     ``alpha``. A numeric ``threshold`` restores the fixed rule."""
 
-    def __init__(self, reference_data: np.ndarray = None, gamma="median",
+    def __init__(self, reference_data: np.ndarray | None = None, gamma="median",
                  threshold: float | None = None, online: bool = False,
                  alpha: float = 0.05):
         super().__init__(reference_data=reference_data, online=online)

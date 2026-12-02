@@ -75,7 +75,7 @@ def _kolmogorov_sf(x: float) -> float:
         return 0.0
     k = np.arange(1, 101)
     terms = ((-1.0) ** (k - 1)) * np.exp(-2.0 * (k * x) ** 2)
-    return float(min(max(2.0 * terms.sum(), 0.0), 1.0))
+    return min(max(2.0 * float(terms.sum()), 0.0), 1.0)
 
 
 def _ecdf_diff(a: np.ndarray, b: np.ndarray) -> float:

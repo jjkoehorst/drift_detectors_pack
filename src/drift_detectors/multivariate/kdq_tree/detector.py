@@ -14,7 +14,7 @@ class KDQTree(DriftDetector):
     """
 
     def __init__(self,
-                 reference_data: np.ndarray = None,
+                 reference_data: np.ndarray | None = None,
                  k_neighbors: int = 25,
                  ks_method: str = "asymp",
                  alpha: float = 0.05,
@@ -31,7 +31,7 @@ class KDQTree(DriftDetector):
 
     def calculate(self,
                   test_data: np.ndarray,
-                  reference_data: np.ndarray = None,
+                  reference_data: np.ndarray | None = None,
                   alpha: float | None = None) -> ScoreDriftResult:
         ref = reference_data if reference_data is not None else self._reference_data
         if ref is None:

@@ -29,6 +29,10 @@ metadata.yaml (read at run time by ``input_kind_of``):
   * error       -> binary error stream of the ensemble, 1 when |y - y_hat| > 1.
   * predictions -> the four model predictions on the test window (MDM).
 
+The data of seed 0 of every scenario are stored in ``data/`` (one CSV per
+scenario). All the data are reproducible from the seeds; to write them:
+    python -m examples.synthetic_drift.synthetic_drift --seeds 100 --export-data data_all/
+
 Outputs (in ``results/``)
 -------------------------
 detection_rates.csv  one row per (scenario, detector): alarm rate on the test
@@ -152,8 +156,32 @@ def make_case(scenario: str, seed: int) -> dict:
     err_test = (np.abs(y_test - ens_test) > ERROR_TOL).astype(float)
 
     return {"x_ref": x_ref, "x_test": x_test,
+            "y_ref": y_ref, "y_test": y_test,
             "err_ref": err_ref, "err_test": err_test,
+            "pred_ref": pred_ref, "pred_full_test": pred_test,
             "pred_test": [pred_test[:, k] for k in range(N_MODELS)]}
+
+
+def export_data(out_dir: Path, seeds) -> None:
+    """Write the generated data, one CSV per (scenario, seed).
+
+    Columns: window (reference/test), t (sample index), x0..x4, y, pred_1..pred_4
+    (the four co-deployed models) and error (1 when |y - mean prediction| > 1).
+    """
+    out_dir.mkdir(parents=True, exist_ok=True)
+    header = (["window", "t"] + [f"x{j}" for j in range(DIM)] + ["y"]
+              + [f"pred_{k + 1}" for k in range(N_MODELS)] + ["error"])
+    for scenario in SCENARIOS:
+        for seed in seeds:
+            c = make_case(scenario, seed)
+            with open(out_dir / f"{scenario}_seed{seed:03d}.csv", "w", newline="", encoding="utf-8") as fh:
+                w = csv.writer(fh)
+                w.writerow(header)
+                for win, x, y, pr, er in (("reference", c["x_ref"], c["y_ref"], c["pred_ref"], c["err_ref"]),
+                                          ("test", c["x_test"], c["y_test"], c["pred_full_test"], c["err_test"])):
+                    for i in range(len(y)):
+                        w.writerow([win, i] + [f"{v:.6f}" for v in x[i]] + [f"{y[i]:.6f}"]
+                                   + [f"{v:.6f}" for v in pr[i]] + [int(er[i])])
 
 
 # ----------------------------------------------------------------- running
@@ -193,7 +221,13 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--seeds", type=int, default=100)
     ap.add_argument("--out", type=Path, default=Path(__file__).parent / "results")
+    ap.add_argument("--export-data", type=Path, default=None,
+                    help="write the generated data (one CSV per scenario and seed) "
+                         "to this folder, for --seeds seeds, and exit")
     args = ap.parse_args()
+    if args.export_data is not None:
+        export_data(args.export_data, range(args.seeds))
+        return
     args.out.mkdir(parents=True, exist_ok=True)
 
     # ---- detection rates per scenario and detector
@@ -204,12 +238,12 @@ def main() -> None:
         delays = {d[0]: [] for d in DETECTORS}
         for seed in range(args.seeds):
             case = make_case(scenario, seed)
-            for label, cls, family, kind in DETECTORS:
+            for label, cls, _family, kind in DETECTORS:
                 alarm, delay = run_detector(label, cls, kind, case)
                 hits[label] += alarm
                 if delay is not None:
                     delays[label].append(delay)
-        for label, cls, family, kind in DETECTORS:
+        for label, _cls, family, kind in DETECTORS:
             rows.append({
                 "scenario": scenario, "detector": label, "family": family,
                 "input": kind, "alarm_rate": hits[label] / args.seeds,
@@ -219,7 +253,7 @@ def main() -> None:
             })
         print(f"{scenario:17s} done ({time.time() - t0:6.1f} s)", flush=True)
 
-    with open(args.out / "detection_rates.csv", "w", newline="") as fh:
+    with open(args.out / "detection_rates.csv", "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0]))
         w.writeheader()
         w.writerows(rows)

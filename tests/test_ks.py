@@ -11,6 +11,8 @@ from drift_detectors.utility.drift_detection_output import ScoreDriftResult
 class TestKSDetector(unittest.TestCase):
 
     def setUp(self):
+        # fixed seed: a 5 % test raises a false alarm on 1 run in 20 otherwise
+        np.random.seed(0)
         self.reference = np.random.normal(0, 1, 1000)
         self.detector = KSDetector(alpha=0.05)
 

@@ -15,7 +15,7 @@ class PCAReconstruction(DriftDetector):
     that would otherwise inflate false positives. Sensitive to drift outside the
     reference's principal subspace. Multivariate, batch."""
 
-    def __init__(self, reference_data: np.ndarray = None, n_components: int = 2,
+    def __init__(self, reference_data: np.ndarray | None = None, n_components: int = 2,
                  alpha: float = 0.05, seed: int = 0, online: bool = False):
         super().__init__(reference_data=reference_data, online=online)
         self.n_components = int(n_components)

@@ -22,7 +22,7 @@ class C2ST(DriftDetector):
     """
 
     def __init__(self,
-                 reference_data: np.ndarray = None,
+                 reference_data: np.ndarray | None = None,
                  k_neighbors: int = 5,
                  test_size: float = 0.3,
                  alpha: float = 0.05,
@@ -43,7 +43,7 @@ class C2ST(DriftDetector):
 
     def calculate(self,
                   test_data: np.ndarray,
-                  reference_data: np.ndarray = None,
+                  reference_data: np.ndarray | None = None,
                   alpha: float | None = None) -> ScoreDriftResult:
         ref = reference_data if reference_data is not None else self._reference_data
         if ref is None:

@@ -13,7 +13,7 @@ class MultivariateKS(DriftDetector):
     directions and run a univariate two-sample KS test on each; the score is the
     fraction of projections that show significant drift. Multivariate, batch."""
 
-    def __init__(self, reference_data: np.ndarray = None, n_projections: int = 50,
+    def __init__(self, reference_data: np.ndarray | None = None, n_projections: int = 50,
                  alpha: float = 0.01, score_threshold: float = 0.1,
                  seed: int = 0, online: bool = False):
         super().__init__(reference_data=reference_data, online=online)

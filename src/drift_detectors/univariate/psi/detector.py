@@ -10,7 +10,7 @@ class PSI(DriftDetector):
     """
 
     def __init__(self,
-                 reference_data: np.ndarray = None,
+                 reference_data: np.ndarray | None = None,
                  online: bool = False,
                  threshold: float = 0.1):
         """
@@ -28,7 +28,7 @@ class PSI(DriftDetector):
 
     def calculate(self,
                   test_data: np.ndarray,
-                  reference_data: np.ndarray = None,
+                  reference_data: np.ndarray | None = None,
                   bins: int = 10,
                   epsilon: float = 1e-8) -> ScoreDriftResult:
         """

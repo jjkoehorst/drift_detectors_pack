@@ -16,7 +16,7 @@ class NNTwoSample(DriftDetector):
     same-label fraction is at chance; a significantly higher fraction indicates
     the two samples separate. One-sided normal approximation. Multivariate."""
 
-    def __init__(self, reference_data: np.ndarray = None, k_neighbors: int = 5,
+    def __init__(self, reference_data: np.ndarray | None = None, k_neighbors: int = 5,
                  alpha: float = 0.05, max_samples: int = 1000, online: bool = False,
                  seed: int = 0):
         super().__init__(reference_data=reference_data, online=online)

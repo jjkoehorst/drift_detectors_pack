@@ -24,7 +24,7 @@ class EnergyDistance(DriftDetector):
     """
 
     def __init__(self,
-                 reference_data: np.ndarray = None,
+                 reference_data: np.ndarray | None = None,
                  alpha: float = 0.05,
                  n_permutations: int = 199,
                  max_samples: int = 500,
@@ -46,7 +46,7 @@ class EnergyDistance(DriftDetector):
 
     def calculate(self,
                   test_data: np.ndarray,
-                  reference_data: np.ndarray = None,
+                  reference_data: np.ndarray | None = None,
                   alpha: float | None = None) -> ScoreDriftResult:
         ref = reference_data if reference_data is not None else self._reference_data
         if ref is None:

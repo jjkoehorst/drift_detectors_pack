@@ -14,11 +14,12 @@ from __future__ import annotations
 import csv
 from pathlib import Path
 
-import numpy as np
 import matplotlib
+import numpy as np
+
 matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-from matplotlib.colors import LinearSegmentedColormap
+import matplotlib.pyplot as plt  # noqa: E402
+from matplotlib.colors import LinearSegmentedColormap  # noqa: E402
 
 from examples.synthetic_drift.synthetic_drift import DETECTORS, SCENARIOS
 
@@ -44,7 +45,8 @@ GRID = "#e5e5e5"
 
 
 def load_rates():
-    rows = list(csv.DictReader(open(RES / "detection_rates.csv")))
+    with open(RES / "detection_rates.csv", newline="", encoding="utf-8") as fh:
+        rows = list(csv.DictReader(fh))
     rate = {(r["scenario"], r["detector"]): float(r["alarm_rate"]) for r in rows}
     delay = {(r["scenario"], r["detector"]): r["median_delay"] for r in rows}
     n = int(rows[0]["n_seeds"])
@@ -74,7 +76,7 @@ def heatmap(rate, n):
     ax.set_xticklabels([SCENARIO_LABELS[s] for s in SCENARIOS], fontsize=8, color=TEXT)
     ax.xaxis.tick_top()
     ax.set_yticks(range(len(labels)))
-    ax.set_yticklabels([l.replace("Cramer", "Cram\u00e9r") for l in labels], fontsize=8, color=TEXT)
+    ax.set_yticklabels([lab.replace("Cramer", "Cram\u00e9r") for lab in labels], fontsize=8, color=TEXT)
     ax.tick_params(length=0)
     for sp in ax.spines.values():
         sp.set_visible(False)
@@ -84,7 +86,7 @@ def heatmap(rate, n):
         ax.axhline(b - 0.5, color=TEXT, linewidth=1.0)
     starts = [0] + bounds
     ends = bounds + [len(families)]
-    for s0, e0 in zip(starts, ends):
+    for s0, e0 in zip(starts, ends, strict=True):
         ax.text(len(SCENARIOS) - 0.35, (s0 + e0 - 1) / 2, families[s0].replace(" / ", "\n"),
                 ha="left", va="center", fontsize=7.5, color=TEXT_2)
     cb = fig.colorbar(im, ax=ax, orientation="horizontal", fraction=0.025, pad=0.02, aspect=40)
@@ -104,7 +106,7 @@ def tables(rate, delay, n):
     tex = [r"\begin{tabular}{@{}l" + "c" * len(short) + "c@{}}", r"\toprule",
            "Detector & " + " & ".join(short) + r" & Delay \\", r"\midrule"]
     prev_family = None
-    for label, cls, family, kind in DETECTORS:
+    for label, _cls, family, kind in DETECTORS:
         vals = [f"{rate[(s, label)]:.2f}" for s in SCENARIOS]
         # delay: sudden mean shift for signal streams, concept drift for error streams;
         # reported only when the detector fires in at least half of the seeds
@@ -120,8 +122,8 @@ def tables(rate, delay, n):
                 "Page-Hinkley": "Page--Hinkley"}.get(label, label)
         tex.append(f"{name} & " + " & ".join(vals) + f" & {dtxt}" + r" \\")
     tex += [r"\bottomrule", r"\end{tabular}"]
-    (FIG / "table_synthetic.md").write_text("\n".join(md) + "\n")
-    (FIG / "table_synthetic.tex").write_text("\n".join(tex) + "\n")
+    (FIG / "table_synthetic.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    (FIG / "table_synthetic.tex").write_text("\n".join(tex) + "\n", encoding="utf-8")
 
 
 def main():

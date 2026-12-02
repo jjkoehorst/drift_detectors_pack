@@ -12,7 +12,7 @@ class PCA_CD(DriftDetector):
     """
 
     def __init__(self, 
-                 reference_data: np.ndarray = None,
+                 reference_data: np.ndarray | None = None,
                  n_components: int = 2, 
                  csd_threshold: float = 0.1, 
                  kl_threshold: float = 0.05,
@@ -35,7 +35,7 @@ class PCA_CD(DriftDetector):
 
     def calculate(self,
                   test_data: np.ndarray,
-                  reference_data: np.ndarray = None,
+                  reference_data: np.ndarray | None = None,
                   csd_threshold: float | None = None,
                   kl_threshold: float | None = None) -> ScoreDriftResult:
         """

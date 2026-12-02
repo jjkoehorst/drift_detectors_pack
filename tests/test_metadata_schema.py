@@ -62,11 +62,11 @@ def test_every_constructor_parameter_is_documented():
         if not det.exists():
             continue
         names = set()
-        for cls in [n for n in ast.parse(det.read_text()).body if isinstance(n, ast.ClassDef)]:
+        for cls in [n for n in ast.parse(det.read_text(encoding="utf-8")).body if isinstance(n, ast.ClassDef)]:
             for f in cls.body:
                 if isinstance(f, ast.FunctionDef) and f.name == "__init__":
                     names |= {a.arg for a in f.args.args[1:]} | {a.arg for a in f.args.kwonlyargs}
-        documented = set((yaml.safe_load(meta.read_text()).get("parameters") or {}).keys())
+        documented = set((yaml.safe_load(meta.read_text(encoding="utf-8")).get("parameters") or {}).keys())
         gap = names - documented - CALLER_SUPPLIED
         if gap:
             missing[str(meta.parent.relative_to(root))] = sorted(gap)

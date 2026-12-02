@@ -17,7 +17,7 @@ class MMD(DriftDetector):
     """
 
     def __init__(self,
-                 reference_data: np.ndarray = None,
+                 reference_data: np.ndarray | None = None,
                  gamma="median",
                  threshold: float | None = None,
                  online: bool = False,
@@ -51,7 +51,7 @@ class MMD(DriftDetector):
 
     def calculate(self,
                   test_data: np.ndarray,
-                  reference_data: np.ndarray = None,
+                  reference_data: np.ndarray | None = None,
                   gamma=None,
                   threshold: float | None = None) -> ScoreDriftResult:
         ref = reference_data if reference_data is not None else self._reference_data
