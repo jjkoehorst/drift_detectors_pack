@@ -1,0 +1,256 @@
+{
+  "active_panel": [
+    "RF",
+    "CART",
+    "SVM",
+    "LSTM"
+  ],
+  "configs": [
+    {
+      "axis": "panel",
+      "name": "full",
+      "description": "panel=['RF', 'CART', 'SVM', 'LSTM']",
+      "panel": [
+        "RF",
+        "CART",
+        "SVM",
+        "LSTM"
+      ],
+      "auc_by_phase": {
+        "lag": 0.917,
+        "log": 0.917,
+        "stationary": 0.875,
+        "death": 0.458
+      },
+      "corr_log_MDM_vs_RMSE": 0.8050004434356127
+    },
+    {
+      "axis": "panel",
+      "name": "interpretable_only",
+      "description": "panel=['RF', 'CART']",
+      "panel": [
+        "RF",
+        "CART"
+      ],
+      "auc_by_phase": {
+        "lag": 0.667,
+        "log": 0.917,
+        "stationary": 0.917,
+        "death": 0.458
+      },
+      "corr_log_MDM_vs_RMSE": 0.38535631914405044
+    },
+    {
+      "axis": "panel",
+      "name": "blackbox_only",
+      "description": "panel=['SVM', 'LSTM']",
+      "panel": [
+        "SVM",
+        "LSTM"
+      ],
+      "auc_by_phase": {
+        "lag": 0.5,
+        "log": 0.833,
+        "stationary": 0.833,
+        "death": 0.542
+      },
+      "corr_log_MDM_vs_RMSE": 0.4900277119973894
+    },
+    {
+      "axis": "panel",
+      "name": "drop_RF",
+      "description": "panel=['CART', 'SVM', 'LSTM']",
+      "panel": [
+        "CART",
+        "SVM",
+        "LSTM"
+      ],
+      "auc_by_phase": {
+        "lag": 0.667,
+        "log": 0.917,
+        "stationary": 0.875,
+        "death": 0.354
+      },
+      "corr_log_MDM_vs_RMSE": 0.77707616850324
+    },
+    {
+      "axis": "panel",
+      "name": "drop_CART",
+      "description": "panel=['RF', 'SVM', 'LSTM']",
+      "panel": [
+        "RF",
+        "SVM",
+        "LSTM"
+      ],
+      "auc_by_phase": {
+        "lag": 0.875,
+        "log": 1.0,
+        "stationary": 0.875,
+        "death": 0.458
+      },
+      "corr_log_MDM_vs_RMSE": 0.7543925275876382
+    },
+    {
+      "axis": "panel",
+      "name": "drop_SVM",
+      "description": "panel=['RF', 'CART', 'LSTM']",
+      "panel": [
+        "RF",
+        "CART",
+        "LSTM"
+      ],
+      "auc_by_phase": {
+        "lag": 0.667,
+        "log": 0.917,
+        "stationary": 0.917,
+        "death": 0.333
+      },
+      "corr_log_MDM_vs_RMSE": 0.8598932973539837
+    },
+    {
+      "axis": "panel",
+      "name": "drop_LSTM",
+      "description": "panel=['RF', 'CART', 'SVM']",
+      "panel": [
+        "RF",
+        "CART",
+        "SVM"
+      ],
+      "auc_by_phase": {
+        "lag": 0.875,
+        "log": 0.958,
+        "stationary": 0.792,
+        "death": 0.417
+      },
+      "corr_log_MDM_vs_RMSE": 0.7113204291031856
+    },
+    {
+      "axis": "metric_kind",
+      "name": "kind_error",
+      "description": "headline = error-kind aggregate",
+      "panel": [
+        "RF",
+        "CART",
+        "SVM",
+        "LSTM"
+      ],
+      "auc_by_phase": {
+        "lag": 0.917,
+        "log": 0.917,
+        "stationary": 0.875,
+        "death": 0.458
+      },
+      "corr_log_MDM_vs_RMSE": 0.8050004434356127
+    },
+    {
+      "axis": "metric_kind",
+      "name": "kind_correlation",
+      "description": "headline = correlation-kind aggregate",
+      "panel": [
+        "RF",
+        "CART",
+        "SVM",
+        "LSTM"
+      ],
+      "auc_by_phase": {
+        "lag": 0.458,
+        "log": 1.0,
+        "stationary": 0.792,
+        "death": 0.208
+      },
+      "corr_log_MDM_vs_RMSE": 0.5287682236474727
+    },
+    {
+      "axis": "metric_kind",
+      "name": "kind_temporal",
+      "description": "headline = temporal-kind aggregate",
+      "panel": [
+        "RF",
+        "CART",
+        "SVM",
+        "LSTM"
+      ],
+      "auc_by_phase": {
+        "lag": 0.833,
+        "log": 0.958,
+        "stationary": 0.917,
+        "death": 0.333
+      },
+      "corr_log_MDM_vs_RMSE": 0.8822555022872727
+    },
+    {
+      "axis": "scale",
+      "name": "scale_normalised",
+      "description": "RMSE/std, capped at 1 (default)",
+      "panel": [
+        "RF",
+        "CART",
+        "SVM",
+        "LSTM"
+      ],
+      "auc_by_phase": {
+        "lag": 0.917,
+        "log": 0.917,
+        "stationary": 0.875,
+        "death": 0.458
+      },
+      "corr_log_MDM_vs_RMSE": 0.8050004434356127
+    },
+    {
+      "axis": "scale",
+      "name": "scale_raw",
+      "description": "raw RMSE, no normalisation",
+      "panel": [
+        "RF",
+        "CART",
+        "SVM",
+        "LSTM"
+      ],
+      "auc_by_phase": {
+        "lag": 0.958,
+        "log": 0.75,
+        "stationary": 0.708,
+        "death": 0.042
+      },
+      "corr_log_MDM_vs_RMSE": 0.9304655643948606
+    },
+    {
+      "axis": "aggregation",
+      "name": "agg_mean",
+      "description": "mean over pairs (default)",
+      "panel": [
+        "RF",
+        "CART",
+        "SVM",
+        "LSTM"
+      ],
+      "auc_by_phase": {
+        "lag": 0.917,
+        "log": 0.917,
+        "stationary": 0.875,
+        "death": 0.458
+      },
+      "corr_log_MDM_vs_RMSE": 0.8050004434356127
+    },
+    {
+      "axis": "aggregation",
+      "name": "agg_max",
+      "description": "max over pairs",
+      "panel": [
+        "RF",
+        "CART",
+        "SVM",
+        "LSTM"
+      ],
+      "auc_by_phase": {
+        "lag": 0.5,
+        "log": 0.875,
+        "stationary": 0.875,
+        "death": 0.521
+      },
+      "corr_log_MDM_vs_RMSE": 0.7894040793374278
+    }
+  ],
+  "whole_batch_auc": 1.0,
+  "log_phase_auc_full": 0.917
+}

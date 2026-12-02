@@ -39,4 +39,5 @@ shipped_metrics:
 
 references:
   - "Suarez, C. et al. (2026). STAMM: Soft sensor moniToring and mAintenance
-     framework for Machine learning Models. SoftwareX (under review)."
+     framework for Machine learning Models. SoftwareX 35, 102783.
+     https://doi.org/10.1016/j.softx.2026.102783"

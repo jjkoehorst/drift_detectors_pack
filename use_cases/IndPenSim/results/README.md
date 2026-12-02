@@ -1,27 +1,27 @@
 # Supplementary results: per-batch, per-phase drift tables
 
-These tables expand the in-text Tables 1 and 2 of the companion SoftwareX paper
-(*drift_detectors_pack: A unified drift detection toolkit for soft sensor
-monitoring in industrial bioprocesses*) to all ten test batches
-(91-100) and all four canonical fermentation phases. Table 1 in the paper
-itself reports only the three representative fault batches
-(substrate-feed 91 and 95; aeration 94); the remaining seven batches
---- the two in-control references (92, 93), the near-in-control
-batches (96, 98), and the other fault batches (97, 99, 100) --- are
-tabulated below.
+These tables expand the PSI and MDM tables of Section 3 of the companion
+SoftwareX paper (*Drift_detectors_pack: an extensible and dependency-frugal toolkit for drift monitoring of industrial soft sensors*) to all ten test batches (91-100) and all four
+fermentation phases. The paper reports PSI for three representative fault
+batches only (substrate-feed 91 and 95; aeration 94); the six fault batches
+are 91, 94, 95, 97, 99 and 100, and the four near-in-control batches are 92,
+93, 96 and 98. The tables are numbered R1-R4 (repository tables) so that they
+are not confused with Tables S1-S3 of the paper's supplementary material.
 
 All values are computed against the LSTM training set (in-control batches
 1-60) of Metcalfe *et al.* (2025).
 
 Source JSON for the same numbers:
 
-- `expA_per_phase.json` --- PSI / KS per fermentation phase (Tables S0, S1).
-- `expA_multivar_per_phase.json` --- MMD / PCA-CD / KDQ-Tree per phase (Table S3).
-- `expB_per_phase.json` --- soft-sensor CV / MAE / RMSE and MDM per phase for the four-model panel RF, CART, SVM, LSTM (Table S2 and Table 2 in the paper).
+- `expA_per_phase.json` --- PSI / KS per fermentation phase (Tables R1, R2).
+- `expA_multivar_per_phase.json` --- MMD / PCA-CD / KDQ-Tree per phase (Table R4).
+- `expB_per_phase.json` --- soft-sensor CV / MAE / RMSE and MDM per phase for the four-model panel RF, CART, SVM, LSTM (Table R3 and the MDM table of the paper).
+- `ablation_results.json` --- ablation of the MDM design choices (Table S2 of the paper), written by `run_ablation.py`.
+- `predictions_dump.json` --- per-batch, per-phase predictions of the four models and the ground truth, so that `run_ablation.py --from-dump` runs without the models.
 
 ---
 
-## Table S0. Per-variable PSI per fermentation phase, all ten test batches
+## Table R1. Per-variable PSI per fermentation phase, all ten test batches
 
 | Phase | Batch | PSI Fs | PSI Aer | PSI DO2 | PSI CO2 |
 |---|---|---|---|---|---|
@@ -66,7 +66,7 @@ Source JSON for the same numbers:
 | death | 99 | 8.055 | 0.057 | 8.265 | 15.623 |
 | death | 100 | 8.055 | 1.014 | 10.727 | 11.898 |
 
-## Table S1. Kolmogorov-Smirnov statistic per fermentation phase, batches 91-100 vs reference 1-60
+## Table R2. Kolmogorov-Smirnov statistic per fermentation phase, batches 91-100 vs reference 1-60
 
 | Phase | Batch | KS Fs | KS Aer | KS DO2 | KS CO2 |
 |---|---|---|---|---|---|
@@ -111,7 +111,7 @@ Source JSON for the same numbers:
 | death | 99 | 0.274 | 0.045 | 0.600 | 0.885 |
 | death | 100 | 0.274 | 0.064 | 0.485 | 0.679 |
 
-## Table S2. Soft-sensor error per fermentation phase
+## Table R3. Soft-sensor error per fermentation phase
 
 > **Regenerate.** As of the SoftwareX revision, Experiment 2 uses a
 > structurally diverse four-model panel served by the STAMM model
@@ -122,10 +122,10 @@ Source JSON for the same numbers:
 > `python -m use_cases.IndPenSim.experiments.run_experiment_2`
 > (writes `expB_per_phase.json`).
 
-## Table S3. Multivariate drift detectors per fermentation phase
+## Table R4. Multivariate drift detectors per fermentation phase
 
 MMD uses the median-distance bandwidth heuristic. PCA-CD reports a
-KL-divergence-style score and is sensitive to scale (see Section 6 of
+KL-divergence-style score and is sensitive to scale (see the practical observations in Section 3 of
 the paper); a clean separation between fault and in-control batches
 requires per-variable standardisation that the current evaluation does
 not apply. KDQ-Tree is reported on the same partition.
@@ -177,7 +177,7 @@ not apply. KDQ-Tree is reported on the same partition.
 
 ## Per-soft-sensor coefficient of variation (CV) per fermentation phase
 
-> **Regenerate.** Companion table to Table 2 of the paper, for the
+> **Regenerate.** Companion table to the MDM table of the paper, for the
 > RF / CART / SVM / LSTM panel. `CV = RMSE(y, y_hat) / mean(y)` requires
 > the ground-truth penicillin trace and is a research-time diagnostic,
 > not a deployment signal. Stored in the STAMM model registry database and

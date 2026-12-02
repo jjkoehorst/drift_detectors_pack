@@ -24,13 +24,12 @@ into a wider MLOps stack such as STAMM (https://stamm.inrae.fr).
        ▼                            ▼                                ▼
 +--------------+         +--------------------+        +-----------------------+
 | univariate/  |         | multivariate/      |        | model_based/          |
-|   psi/       |         |   mmd/             |        |   model_disagreement/ |
-|   ks/        |         |   pca_cd/          |        |                       |
-|   adwin/     |         |   kdq_tree/        |        |                       |
-|   page_      |         |                    |        |                       |
-|     hinkley/ |         |                    |        |                       |
-|   hddm_a/    |         |                    |        |                       |
-|   eddm/      |         |                    |        |                       |
+|  19 detectors|         |  10 detectors      |        |  model_disagreement/  |
+|  9 distrib.  |         |  MMD, MMD-linear,  |        |  (MDM) + the six      |
+|  (PSI, KS..) |         |  PCA-CD, PCA rec., |        |  disagreement_metrics |
+|  10 sequent. |         |  KDQ-Tree, energy, |        |  plug-ins             |
+|  (ADWIN, PH, |         |  C2ST, HDDDM,      |        |                       |
+|  DDM, EDDM..)|         |  MV-KS, NN 2-samp. |        |                       |
 +--------------+         +--------------------+        +-----------------------+
        │                            │                                │
        └─────── each leaf folder is a self-describing module ────────┘
@@ -40,14 +39,20 @@ into a wider MLOps stack such as STAMM (https://stamm.inrae.fr).
 The package is split into three families that match the way drift problems
 arise in practice:
 
-* **`univariate/`** — one variable at a time. Two distributional detectors
-  (`PSI`, `KS`), three sequential / change-point detectors (`Adwin`,
-  `PageHinkley`, `HDDM_A`), and one error-based detector (`EDDM`).
-* **`multivariate/`** — joint distribution over a feature matrix
-  (`MMDDetector`, `PCA_CD`, `KDQTree`).
+* **`univariate/`** — one variable at a time. Nine distributional
+  detectors (PSI, KS, Jensen-Shannon, Hellinger, total variation,
+  chi-square, Bhattacharyya, Wasserstein-1, Cramer-von Mises) and ten
+  sequential detectors: five on a signal stream (ADWIN, Page-Hinkley,
+  CUSUM, ECDD, KSWIN) and five on a stream of model errors in [0, 1]
+  (HDDM-A, DDM, EDDM, RDDM, STEPD).
+* **`multivariate/`** — joint distribution over a feature matrix (ten
+  detectors: MMD, linear-time MMD, PCA-CD, PCA reconstruction, KDQ-Tree,
+  energy distance, C2ST, HDDDM, multivariate KS, nearest-neighbour
+  two-sample test).
 * **`model_based/`** — detectors that consume *predictions* from one or more
   deployed models rather than raw inputs. Currently `ModelDisagreementMetric`
-  (Section 3 of the companion paper); this folder is the natural home for
+  (MDM, Section 2.3 of the companion paper), which uses the six pair-wise
+  metrics of `disagreement_metrics/` (plug-ins of MDM, not detectors); this folder is the natural home for
   future deep-learning residual detectors.
 
 Every detector subclasses `DriftDetector` and exposes the same
@@ -167,10 +172,12 @@ does).
 
 ## 6. Footprint
 
-The package depends only on `numpy`, `scipy`, `scikit-learn`, `river` and
-`PyYAML`. On the IndPenSim case study the largest detector (KDQ-Tree)
-runs in under 25 KiB of allocator-level memory delta and ~260 ms per case;
-the streaming detectors (Page-Hinkley, HDDM-A, EDDM) are essentially
-memory-free at steady state. The whole package is under 200 MiB once
-installed alongside its dependencies, which makes it tractable on a
-Raspberry Pi-class machine.
+At run time the package depends only on `numpy` and `PyYAML`; `scipy`,
+`scikit-learn` and `river` are used only by the optional equivalence tests.
+Together with these two dependencies it takes about 47 MB once installed
+(NumPy about 43 MB, PyYAML about 3 MB, the package 0.6 MB) and imports in
+about 0.15 s. A call to most detectors on a fixed-size input runs in a few
+milliseconds; the quadratic-time MMD is the main exception (its permutation
+test is the slowest default). The streaming detectors keep a small, constant
+state, which makes the package usable on edge gateways and Raspberry
+Pi-class machines.

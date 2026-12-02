@@ -35,23 +35,24 @@ PV = {
 TIME_COL = "Time (h)"
 BATCH_COL = "Batch ID"
 
-# Fault windows from IndPenSim Goldrick et al. (2019)
+# Fault windows read from the test batches (the actuator drops to its fault
+# value): substrate feed Fs about 76-92 h, aeration about 100-110 h
 FAULT_WINDOWS = {
-    91:  [("Fs",  90, 110)],
+    91:  [("Fs",  76, 92)],
     92:  [],
     93:  [],
-    94:  [("Aer", 90, 110)],
-    95:  [("Fs",  90, 110)],
+    94:  [("Aer", 100, 110)],
+    95:  [("Fs",  76, 92)],
     96:  [],
-    97:  [("Fs", 100, 110)],
+    97:  [("Fs",  76, 92)],
     98:  [],
-    99:  [("Aer", 90, 110)],
-    100: [("Aer", 90, 110)],
+    99:  [("Aer", 100, 110)],
+    100: [("Aer", 100, 110)],
 }
-BATCH_LABEL = {91: "Fs fault", 92: "in-control reference",
-               93: "in-control reference", 94: "aeration fault",
+BATCH_LABEL = {91: "Fs fault", 92: "near in-control",
+               93: "near in-control", 94: "aeration fault",
                95: "Fs fault", 96: "near in-control",
-               97: "Fs fault, mild", 98: "near in-control",
+               97: "Fs fault", 98: "near in-control",
                99: "aeration fault", 100: "aeration fault"}
 
 PHASE_BOUNDS = [30, 120, 200]

@@ -1,18 +1,20 @@
 # IndPenSim experiments — companion SoftwareX paper
 
-Two scripts reproduce the paper's two experiments. Both write JSON to
+Three scripts reproduce the paper's experiments. All write JSON to
 `use_cases/IndPenSim/results/`.
 
 | Script                | What it does                                                                                          | Output                                |
 | --------------------- | ----------------------------------------------------------------------------------------------------- | ------------------------------------- |
 | `run_experiment_1.py` | Drift detectors (PSI, KS, MMD, PCA-CD, KDQ-Tree) over the input distribution, per phase, per batch. | `expA_per_phase.json`, `expA_multivar_per_phase.json` |
 | `run_experiment_2.py` | Loads four pre-trained registry soft sensors (RF, CART, SVM, LSTM), runs them on the test batches and computes Model Disagreement (MDM) per phase, per batch. | `expB_per_phase.json`                  |
+| `run_ablation.py`     | Ablation of the MDM design choices (Table S2 of the paper): model panel, metric kind, scale normalisation, pair aggregation and per-phase vs whole-batch. With `--from-dump` it reuses the stored predictions, so no model or TensorFlow is needed. | `ablation_results.json`, `predictions_dump.json` |
 
 Run them from the repository root:
 
 ```bash
 python -m use_cases.IndPenSim.experiments.run_experiment_1
 python -m use_cases.IndPenSim.experiments.run_experiment_2
+python -m use_cases.IndPenSim.experiments.run_ablation --from-dump
 ```
 
 `run_experiment_1.py` expects the full IndPenSim CSV at

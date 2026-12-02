@@ -9,16 +9,16 @@ The schema matches the upstream IndPenSim 100-batch dataset
 
 | Batch | Label                  | Documented fault                       | Phase active |
 | ----- | ---------------------- | -------------------------------------- | ------------ |
-| 91    | substrate-feed fault   | Fs disturbance ≈90–110 h               | log          |
-| 92    | in-control reference   | none                                   | —            |
-| 93    | in-control reference   | none                                   | —            |
-| 94    | aeration fault         | Aerator disturbance ≈90–110 h          | log          |
-| 95    | substrate-feed fault   | Fs disturbance ≈90–110 h               | log          |
+| 91    | substrate-feed fault   | Fs disturbance ≈76–92 h                | log          |
+| 92    | near in-control        | none                                   | —            |
+| 93    | near in-control        | none                                   | —            |
+| 94    | aeration fault         | Aerator disturbance ≈100–110 h         | log          |
+| 95    | substrate-feed fault   | Fs disturbance ≈76–92 h                | log          |
 | 96    | near in-control        | minor process variation only           | —            |
-| 97    | substrate-feed fault   | Fs disturbance ≈100–110 h (mild)       | log          |
+| 97    | substrate-feed fault   | Fs disturbance ≈76–92 h                | log          |
 | 98    | near in-control        | minor process variation only           | —            |
-| 99    | aeration fault         | Aerator disturbance ≈90–110 h          | log          |
-| 100   | aeration fault         | Aerator disturbance ≈90–110 h          | log          |
+| 99    | aeration fault         | Aerator disturbance ≈100–110 h         | log          |
+| 100   | aeration fault         | Aerator disturbance ≈100–110 h         | log          |
 
 The reference set used in the paper experiments is the LSTM training set of
 Metcalfe *et al.* (2025), namely batches 1–60 of the same dataset. The 60

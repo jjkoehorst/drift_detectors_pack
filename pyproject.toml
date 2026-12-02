@@ -10,6 +10,9 @@ readme = "README.md"
 license = { text = "Apache-2.0" }
 requires-python = ">=3.10"
 authors = [
+    { name = "Elizabeth Galindez" },
+    { name = "Santiago Aristizabal Morales" },
+    { name = "Fayza Daboussi" },
     { name = "Matthew Crowther", email = "nmc215@ncl.ac.uk" },
     { name = "Brett Metcalfe",   email = "brett.metcalfe@hotmail.co.uk" },
     { name = "Jasper Koehorst",  email = "jasper.koehorst@wur.nl" },

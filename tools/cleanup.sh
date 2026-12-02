@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Remove the empty placeholder files left by the repo-alignment pass.
 #
-# Background. After aligning the repository with the final 12-page AI4D 2026
+# Background. After aligning the repository with the companion SoftwareX
 # paper, a number of files were superseded:
 #   - the old `use_cases/indepensim_data/` folder (now `use_cases/IndPenSim/data/test/`)
 #   - the top-level `results/` folder (now `use_cases/IndPenSim/results/`)

@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it using the following metadata."
-title: "drift_detectors_pack: an open-source toolkit for univariate and multivariate drift detection"
+title: "drift_detectors_pack: an extensible and dependency-frugal toolkit for drift monitoring"
 abstract: >
   drift_detectors_pack is a Python library that unifies a catalogue of
   statistical and model-based drift detectors behind a single calculate()
@@ -9,13 +9,19 @@ abstract: >
   it well suited for research and for MLOps deployments.
 type: software
 version: "0.5.3"
-date-released: 2026-10-27
+date-released: 2026-12-02
 license: Apache-2.0
 repository-code: "https://github.com/stamm-4m/drift_detectors_pack"
 authors:
   - family-names: Galindez
     given-names: Elizabeth
     affiliation: "Universidad Icesi"
+  - family-names: Aristizabal Morales
+    given-names: Santiago
+    affiliation: "Universidad Icesi"
+  - family-names: Suarez
+    given-names: Carlos
+    affiliation: "Universidad del Cauca"
   - family-names: Crowther
     given-names: Matthew
     affiliation: "Newcastle University"
@@ -25,12 +31,6 @@ authors:
   - family-names: Koehorst
     given-names: Jasper J.
     affiliation: "Wageningen University & Research"
-  - family-names: Aristizabal Morales
-    given-names: Santiago
-    affiliation: "Universidad Icesi"
-  - family-names: Suarez Munoz
-    given-names: Carlos Alberto
-    affiliation: "Universidad del Cauca"
   - family-names: Daboussi
     given-names: Fayza
     affiliation: "Toulouse Biotechnology Institute"
@@ -45,20 +45,20 @@ keywords:
   - bioprocess monitoring
 preferred-citation:
   type: article
-  title: "drift_detectors_pack: A unified drift detection toolkit for soft sensor monitoring in industrial bioprocesses"
+  title: "Drift_detectors_pack: an extensible and dependency-frugal toolkit for drift monitoring of industrial soft sensors"
   authors:
     - family-names: Galindez
       given-names: Elizabeth
+    - family-names: Aristizabal Morales
+      given-names: Santiago
+    - family-names: Suarez
+      given-names: Carlos
     - family-names: Crowther
       given-names: Matthew
     - family-names: Metcalfe
       given-names: Brett
     - family-names: Koehorst
       given-names: Jasper J.
-    - family-names: Aristizabal Morales
-      given-names: Santiago
-    - family-names: Suarez
-      given-names: Carlos
     - family-names: Daboussi
       given-names: Fayza
     - family-names: Corrales

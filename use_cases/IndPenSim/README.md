@@ -6,7 +6,8 @@ industrial-scale fed-batch fermentation simulator and dataset published by
 Goldrick *et al.* (2015, 2019). It is the case study reported in the companion SoftwareX paper, an
 Original Software Publication describing `drift_detectors_pack`.
 
-The paper analyses the ten faulty test batches (91–100) of the LSTM soft
+The paper analyses the ten test batches (91–100: six fault batches 91, 94,
+95, 97, 99, 100 and four near-in-control batches 92, 93, 96, 98) of the LSTM soft
 sensor of Metcalfe *et al.* (2025) against the same training set
 (batches 1–60), with one twist: every detector is run *independently* in
 each of the four canonical microbial growth phases (lag, log/exponential,
@@ -26,6 +27,7 @@ use_cases/IndPenSim/
 ├── experiments/
 │   ├── run_experiment_1.py         drift detectors over inputs, per phase
 │   ├── run_experiment_2.py         MDM across RF / CART / SVM / LSTM, per phase
+│   ├── run_ablation.py             ablation of the MDM design choices (Table S2)
 │   ├── registry_models.py          metadata-driven loader for the 4 registry models
 │   ├── soft_sensors.py             legacy pure-NumPy learners (unused; kept for reference)
 │   └── README.md
@@ -36,16 +38,18 @@ use_cases/IndPenSim/
 │   ├── 0009_[Python]_penicillin_LSTM.keras (+ feature/target scalers)
 │   └── configs/                    each model's registry metadata.yaml
 ├── figures/
-│   ├── fig_stamm_integration.png   Fig. 1 of the paper
-│   ├── fig_class_diagram.png       Fig. 2 of the paper
-│   ├── fig_fault_timelines.png     Fig. 3 of the paper
+│   ├── fig_class_diagram.png       overview of the class hierarchy (Fig. 1 of the paper)
+│   ├── fig_fault_timelines.png     input trajectories and fault windows (Fig. 2)
+│   ├── fig_stamm_integration.png   integration in STAMM (Fig. 3)
 │   ├── make_class_diagram.py
 │   └── make_fault_timelines.py
 └── results/
     ├── expA_per_phase.json         per-variable PSI / KS per phase
     ├── expA_multivar_per_phase.json   MMD / PCA-CD / KDQ-Tree per phase
     ├── expB_per_phase.json         RF / CART / SVM / LSTM perf + MDM per phase
-    └── README.md                   per-batch tables S0–S3 (Markdown)
+    ├── ablation_results.json       ablation of the MDM design choices (Table S2)
+    ├── predictions_dump.json       per-batch, per-phase predictions of the four models
+    └── README.md                   per-batch tables R1–R4 (Markdown)
 ```
 
 ## Reproducing the paper
@@ -69,6 +73,7 @@ use_cases/IndPenSim/
    ```bash
    python -m use_cases.IndPenSim.experiments.run_experiment_1
    python -m use_cases.IndPenSim.experiments.run_experiment_2
+   python -m use_cases.IndPenSim.experiments.run_ablation --from-dump
    ```
 
    Results land in `use_cases/IndPenSim/results/`. The expected per-phase
@@ -88,13 +93,14 @@ use_cases/IndPenSim/
   batches (94, 99, 100) and stays below 0.1 elsewhere; PSI on the sugar
   feed Fs reaches ≈3.44 on substrate-feed-fault batches (91, 95, 97) and
   stays below 0.01 elsewhere.
-* The in-control batches 92 and 93 stay close to zero on both signals
+* The near-in-control batches 92, 93, 96 and 98 stay close to zero on both signals
   through lag and log, confirming the protocol does not generate false
   alarms.
-* In the stationary and death phases the upstream actuator signals have
-  largely returned to their reference distribution, but the downstream
-  variables (DO2, off-gas CO2) accumulate the fault effect — PSI on
-  off-gas CO2 reaches 21.2 on batch 91 in the stationary phase.
+* In the stationary and death phases the actuator signals no longer
+  separate the fault batches (the substrate-feed PSI is high for every
+  batch, a change of the feed profile common to all batches), while the
+  downstream variables (DO2, off-gas CO2) show much larger shifts — PSI on
+  off-gas CO2 reaches 24.2 on batch 91 in the stationary phase.
 * Model Disagreement (MDM) across the structurally diverse panel RF, CART
   (interpretable) and SVM, LSTM (black-box) separates near-in-control from
   faulty batches in the log phase. Run `run_experiment_2.py` to regenerate
@@ -107,10 +113,10 @@ See `results/README.md` for the full per-batch tables.
 If you use this use case, please cite the companion SoftwareX paper:
 
 ```
-Galindez, E., Crowther, M., Metcalfe, B., Koehorst, J. J.,
-Aristizabal Morales, S., Suarez, C., Daboussi, F., Corrales, D. C.:
-drift_detectors_pack: A unified drift detection toolkit for soft sensor
-monitoring in industrial bioprocesses. SoftwareX (under review).
+Galindez, E., Aristizabal Morales, S., Suarez, C., Crowther, M.,
+Metcalfe, B., Koehorst, J. J., Daboussi, F., Corrales, D. C.:
+Drift_detectors_pack: an extensible and dependency-frugal toolkit for
+drift monitoring of industrial soft sensors. SoftwareX (under review).
 ```
 
 and the upstream IndPenSim dataset:

@@ -45,7 +45,16 @@ framework into which this package is integrated.
   detectors with their default settings on seven scenarios where the true
   type of drift is known (no drift, sudden and gradual mean shift, variance
   change, correlation change, concept drift and model divergence), over 100
-  random seeds. Precomputed results and the heatmap are included.
+  random seeds. Precomputed results, the heatmap and the data of the first
+  seed of every scenario (`data/`) are included.
+* **Reproducibility of the paper:** `use_cases/IndPenSim/experiments/run_ablation.py`
+  reproduces the ablation of the MDM design choices (Table S2); with
+  `--from-dump` it reuses the stored predictions, so no model and no
+  TensorFlow are needed.
+* Documentation brought in line with the paper (CITATION.cff, ARCHITECTURE.md,
+  IndPenSim READMEs, fault windows, figures), a README for the
+  `disagreement_metrics` plug-ins of MDM, and CI fixes (ruff, mypy, UTF-8
+  reading on Windows, fixed seed in a KS test).
 
 ## What's new in 0.5.2
 
