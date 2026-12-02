@@ -7,7 +7,7 @@ class ChiSquare(HistDistanceDetector):
     """Chi-square (triangular) divergence drift detector (univariate, distributional, batch)."""
 
     name = "chi_square"
-    default_threshold = 0.1
+    default_threshold = 0.02  # ~ Hellinger distance 0.1 (triangular/2 ~ 2 H^2)
 
     def _score(self, ref, test):
         p, q = self._hist(ref, test)

@@ -13,7 +13,7 @@ Like all detectors in the package, it supports three usage patterns:
 
 | Parameter | Default | Meaning |
 | --- | --- | --- |
-| `threshold` | `0.1` | drift is flagged when `score >= threshold` |
+| `threshold` | `0.02` | drift is flagged when `score >= threshold` |
 | `bins` | `20` | number of histogram bins used to estimate the two distributions |
 | `epsilon` | `1e-8` | smoothing added to empty bins to avoid division by zero |
 | `online` | `False` | when `True`, test data is accumulated across `calculate()` calls |

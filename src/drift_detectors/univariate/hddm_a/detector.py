@@ -60,14 +60,17 @@ class HDDM_A(DriftDetector):
 
     # ------------------------------------------------------------------ helpers
     def _reset_state(self) -> None:
-        # cumulative ("long") estimator
+        # cumulative estimator X (all observations since the last reset)
         self._n_total = 0
         self._sum_total = 0.0
-        # short / cut-point estimator (best candidate for change)
+        # cut-point estimators (Frias-Blanco et al., 2015): Z is the prefix of
+        # X with the smallest upper bound (to detect an increase of the mean),
+        # V the prefix with the largest lower bound (to detect a decrease).
         self._n_cut = 0
         self._sum_cut = 0.0
-        # bookkeeping for the running minimum-mean cut point
-        self._best_cut_mean = float("inf")
+        self._n_cut_dec = 0
+        self._sum_cut_dec = 0.0
+        self._best_cut_mean = float("inf")  # kept for backward compatibility
 
     def reset(self) -> None:
         """Reset the detector to its initial state."""
@@ -126,35 +129,41 @@ class HDDM_A(DriftDetector):
         for i, value in enumerate(x_scaled):
             self._n_total += 1
             self._sum_total += float(value)
-            mean_total = self._sum_total / self._n_total
+            n_x = self._n_total
+            mean_x = self._sum_total / n_x
+            eps_x = self._hoeffding_bound(n_x, drift_conf)
 
-            # Update the running cut-point estimator: track the minimum mean
-            # observed so far as the "reference" point against which the
-            # current mean is compared.
-            if mean_total < self._best_cut_mean:
-                self._best_cut_mean = mean_total
-                self._n_cut = self._n_total
-                self._sum_cut = self._sum_total
+            # update the cut points (Frias-Blanco et al., 2015, HDDM_A)
+            if self._n_cut == 0 or mean_x + eps_x <= (
+                    self._sum_cut / self._n_cut + self._hoeffding_bound(self._n_cut, drift_conf)):
+                self._n_cut, self._sum_cut = n_x, self._sum_total
+            if self._n_cut_dec == 0 or mean_x - eps_x >= (
+                    self._sum_cut_dec / self._n_cut_dec
+                    - self._hoeffding_bound(self._n_cut_dec, drift_conf)):
+                self._n_cut_dec, self._sum_cut_dec = n_x, self._sum_total
 
-            if self._n_cut < self._n_total:
-                n_recent = self._n_total - self._n_cut
-                sum_recent = self._sum_total - self._sum_cut
-                mean_recent = sum_recent / n_recent
+            def _bound(n_cut: int, conf: float) -> float:
+                # Hoeffding bound for the difference between the mean of all
+                # observations and the mean of the prefix up to the cut point
+                m = (n_x - n_cut) / (n_cut * n_x)
+                return float(np.sqrt(m / 2.0 * np.log(1.0 / conf)))
 
-                eps_drift = self._hoeffding_bound(self._n_cut, drift_conf) + \
-                            self._hoeffding_bound(n_recent, drift_conf)
-                eps_warn = self._hoeffding_bound(self._n_cut, warn_conf) + \
-                           self._hoeffding_bound(n_recent, warn_conf)
+            fired = warned = False
+            if self._n_cut < n_x:
+                gap = mean_x - self._sum_cut / self._n_cut
+                fired |= gap > _bound(self._n_cut, drift_conf)
+                warned |= gap > _bound(self._n_cut, warn_conf)
+            if self._two_sided and self._n_cut_dec < n_x:
+                gap = self._sum_cut_dec / self._n_cut_dec - mean_x
+                fired |= gap > _bound(self._n_cut_dec, drift_conf)
+                warned |= gap > _bound(self._n_cut_dec, warn_conf)
 
-                gap = abs(mean_recent - self._best_cut_mean) if self._two_sided \
-                    else max(0.0, mean_recent - self._best_cut_mean)
-
-                if gap > eps_drift:
-                    drift = True
-                    last_index = i
-                    self._reset_state()
-                elif gap > eps_warn:
-                    warning = True
+            if fired:
+                drift = True
+                last_index = i
+                self._reset_state()
+            elif warned:
+                warning = True
 
         return StreamingDriftResult(
             last_index=last_index,

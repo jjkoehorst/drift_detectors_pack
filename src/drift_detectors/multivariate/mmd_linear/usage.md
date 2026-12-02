@@ -14,7 +14,8 @@ Like all detectors in the package, it supports three usage patterns:
 | Parameter | Default | Meaning |
 | --- | --- | --- |
 | `gamma` | `'median'` | RBF bandwidth; a float, or `'median'` for the median-distance heuristic |
-| `threshold` | `0.03` | drift is flagged when `score >= threshold` |
+| `threshold` | `None` | optional fixed rule `score >= threshold`; when `None`, drift is flagged when the z-test p-value is below `alpha` |
+| `alpha` | `0.05` | significance level of the z-test |
 | `online` | `False` | accumulate test rows across calls |
 
 > **Note.** If fewer than two paired samples are available the detector returns `score=None`, `drift=False` and `details={"status": "not_ready"}`.

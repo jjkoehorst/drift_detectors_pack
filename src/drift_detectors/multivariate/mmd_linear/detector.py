@@ -1,6 +1,8 @@
 """Linear-time MMD drift detector (Gretton et al., 2012, linear estimate)."""
 from __future__ import annotations
 
+import math
+
 import numpy as np
 
 from drift_detectors.drift_detector import DriftDetector
@@ -10,13 +12,20 @@ from drift_detectors.utility.drift_detection_output import ScoreDriftResult
 class MMDLinear(DriftDetector):
     """Unbiased linear-time estimate of MMD^2 with an RBF kernel -- an O(n)
     alternative to the quadratic MMD for large batches. Multivariate, batch.
-    ``gamma`` may be a float or ``'median'`` (median-distance heuristic)."""
+    ``gamma`` may be a float or ``'median'`` (median-distance heuristic).
+
+    By default the decision uses the asymptotic normality of the linear-time
+    statistic (Gretton et al., 2012, Sec. 6): drift is flagged when the
+    one-sided p-value of z = mean(h) / (std(h) / sqrt(len(h))) is below
+    ``alpha``. A numeric ``threshold`` restores the fixed rule."""
 
     def __init__(self, reference_data: np.ndarray = None, gamma="median",
-                 threshold: float = 0.03, online: bool = False):
+                 threshold: float | None = None, online: bool = False,
+                 alpha: float = 0.05):
         super().__init__(reference_data=reference_data, online=online)
         self.gamma = gamma
-        self.threshold = float(threshold)
+        self.threshold = None if threshold is None else float(threshold)
+        self.alpha = float(alpha)
         self._test_buffer: list = []
 
     @staticmethod
@@ -50,7 +59,16 @@ class MMDLinear(DriftDetector):
         h = (self._k(x1, x2, g) + self._k(y1, y2, g)
              - self._k(x1, y2, g) - self._k(x2, y1, g))
         score = float(np.mean(h))
-        return ScoreDriftResult(score=score, drift=bool(score >= thr),
-            details={"gamma": float(g), "threshold": thr,
+        p_value = None
+        if thr is None:
+            sd = float(np.std(h, ddof=1)) if h.size > 1 else 0.0
+            z = score / (sd / np.sqrt(h.size)) if sd > 0 else (np.inf if score > 0 else 0.0)
+            p_value = float(0.5 * math.erfc(z / math.sqrt(2.0)))
+            drift = p_value < self.alpha
+        else:
+            drift = score >= thr
+        return ScoreDriftResult(score=score, drift=bool(drift),
+            details={"gamma": float(g), "threshold": thr, "p_value": p_value,
+                     "alpha": self.alpha if thr is None else None,
                      "mode": "online" if self.is_online() else "offline",
                      "reference_size": len(ref), "test_size": len(test)})

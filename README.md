@@ -21,6 +21,31 @@ framework into which this package is integrated.
 * New test: every `__init__` parameter of a detector is in its metadata,
   except `reference_data`, `online` and `models`, which are supplied by the
   caller.
+* **Default settings revised** (each change follows the original method or a
+  standard result; none was tuned on the synthetic example):
+  * Jensen-Shannon, chi-square and Bhattacharyya: default thresholds 0.015,
+    0.02 and 0.01, so that all histogram distances correspond to the same
+    Hellinger distance of 0.1 (the default of Hellinger and total variation).
+  * Cramer-von Mises: the score is now the standard two-sample statistic `T`
+    (Anderson, 1962) and the default threshold 0.461 is its asymptotic 5 %
+    critical value, so the decision no longer depends on the sample sizes.
+  * HDDM-A: the cut-point update and the test now follow Frias-Blanco et al.
+    (2015); before, the detector could stop firing after a few in-control
+    samples. Its `input_kind` is now `error`, because Hoeffding's bound
+    assumes values in [0, 1].
+  * MMD: `gamma="median"` by default, and the drift decision is a permutation
+    test (Gretton et al., 2012) with `alpha=0.05` and `n_permutations=100`.
+    The previous fixed rule is still available with `threshold=...`; the
+    score is unchanged.
+  * MMD-linear: the drift decision is a one-sided z-test on the linear-time
+    statistic (Gretton et al., 2012, Sec. 6) with `alpha=0.05`; a fixed
+    `threshold=...` is still accepted.
+* **New synthetic example** in
+  [`examples/synthetic_drift/`](examples/synthetic_drift/): the thirty
+  detectors with their default settings on seven scenarios where the true
+  type of drift is known (no drift, sudden and gradual mean shift, variance
+  change, correlation change, concept drift and model divergence), over 100
+  random seeds. Precomputed results and the heatmap are included.
 
 ## What's new in 0.5.2
 
@@ -118,7 +143,7 @@ the catalogue without special-casing.
 | Cramer-von Mises | Univariate, distributional | batch | Anderson, 1962 |
 | ADWIN | Univariate, sequential | streaming | Bifet & Gavaldà, 2007 |
 | Page-Hinkley | Univariate, sequential | streaming | Page, 1954; Hinkley, 1971 |
-| HDDM-A | Univariate, sequential | streaming | Frías-Blanco et al., 2015 |
+| HDDM-A | Univariate, error-based | streaming | Frías-Blanco et al., 2015 |
 | EDDM | Univariate, error-based | streaming | Baena-García et al., 2006 |
 | DDM | Univariate, error-based | streaming | Gama et al., 2004 |
 | RDDM | Univariate, error-based | streaming | Barros et al., 2017 |
@@ -162,11 +187,10 @@ test = np.random.normal(0.3, 1.0, 1000)
 res = PSI().calculate(test, ref)
 print(res.score, res.drift, res.details)
 
-# multivariate, with the median-distance heuristic recommended for
-# real-world industrial data with mixed-scale features
+# multivariate: median-distance bandwidth and permutation test by default
 ref_mv  = np.random.normal(0.0, 1.0, size=(500, 4))
 test_mv = np.random.normal(0.4, 1.0, size=(500, 4))
-print(MMDDetector(gamma="median").calculate(test_mv, ref_mv))
+print(MMDDetector().calculate(test_mv, ref_mv))
 
 # model disagreement across co-deployed soft sensors (predictions-in API):
 # y1, y2, y3 are 1-D prediction arrays exported by each co-deployed model
@@ -180,10 +204,10 @@ print(mdm.calculate(predictions=[y1, y2, y3]).score)
 from drift_detectors import PageHinkley, HDDM_A
 ph = PageHinkley(online=True)
 hd = HDDM_A(online=True)
-for x in stream:
+for x, e in zip(stream, errors):   # signal value and 0/1 error
     if ph.calculate([x]).drift:    # cumulative-deviation change point
         ...
-    if hd.calculate([x]).drift:    # Hoeffding-bound change point
+    if hd.calculate([e]).drift:    # Hoeffding-bound change point on an error stream e in [0, 1]
         ...
 ```
 
@@ -206,6 +230,15 @@ python -m use_cases.IndPenSim.experiments.run_experiment_2
 # 3. (optional) regenerate the paper figures
 python use_cases/IndPenSim/figures/make_class_diagram.py
 python use_cases/IndPenSim/figures/make_fault_timelines.py
+```
+
+A synthetic example that does not need IndPenSim, and shows which family of
+detectors sees which type of drift, is in
+[`examples/synthetic_drift/`](examples/synthetic_drift/):
+
+```bash
+python -m examples.synthetic_drift.synthetic_drift --seeds 100
+python -m examples.synthetic_drift.make_figures      # needs matplotlib
 ```
 
 A general-purpose `BenchmarkRunner` lives in [`benchmarks/`](benchmarks/) for

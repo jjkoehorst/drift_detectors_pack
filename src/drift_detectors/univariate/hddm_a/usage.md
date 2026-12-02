@@ -4,9 +4,12 @@
 import numpy as np
 from drift_detectors import HDDM_A
 
+# HDDM-A uses Hoeffding's bound, which assumes values in [0, 1]:
+# feed it an error stream (1 = error, 0 = correct) or values rescaled to [0, 1].
+rng = np.random.default_rng(0)
 stream = np.concatenate([
-    np.random.normal(0.0, 1.0, 800),
-    np.random.normal(2.5, 1.0, 800),
+    (rng.random(800) < 0.05).astype(float),   # 5 % error rate
+    (rng.random(800) < 0.30).astype(float),   # error rate jumps to 30 %
 ])
 
 detector = HDDM_A(drift_confidence=0.001, warning_confidence=0.005)

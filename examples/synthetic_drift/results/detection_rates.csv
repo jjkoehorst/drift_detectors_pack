@@ -1,0 +1,211 @@
+scenario,detector,family,input,alarm_rate,median_delay,n_seeds
+no_drift,PSI,univariate / distributional,signal,0.0,,100
+no_drift,KS,univariate / distributional,signal,0.04,,100
+no_drift,Jensen-Shannon,univariate / distributional,signal,0.0,,100
+no_drift,Hellinger,univariate / distributional,signal,0.06,,100
+no_drift,Total variation,univariate / distributional,signal,0.0,,100
+no_drift,Chi-square,univariate / distributional,signal,0.0,,100
+no_drift,Bhattacharyya,univariate / distributional,signal,0.06,,100
+no_drift,Wasserstein-1,univariate / distributional,signal,0.0,,100
+no_drift,Cramer-von Mises,univariate / distributional,signal,0.02,,100
+no_drift,ADWIN,univariate / sequential,signal_stream,0.0,,100
+no_drift,Page-Hinkley,univariate / sequential,signal_stream,0.34,282.0,100
+no_drift,HDDM-A,univariate / sequential,error_stream,0.0,,100
+no_drift,CUSUM,univariate / sequential,signal_stream,0.17,254.0,100
+no_drift,ECDD,univariate / sequential,signal_stream,0.01,770.0,100
+no_drift,KSWIN,univariate / sequential,signal_stream,0.04,439.0,100
+no_drift,DDM,univariate / sequential,error_stream,0.02,591.5,100
+no_drift,EDDM,univariate / sequential,error_stream,0.5,415.5,100
+no_drift,RDDM,univariate / sequential,error_stream,0.01,627.0,100
+no_drift,STEPD,univariate / sequential,error_stream,0.07,814.0,100
+no_drift,MMD,multivariate,signal_mv,0.04,,100
+no_drift,MMD (linear-time),multivariate,signal_mv,0.07,,100
+no_drift,PCA-CD,multivariate,signal_mv,0.0,,100
+no_drift,PCA reconstruction,multivariate,signal_mv,0.05,,100
+no_drift,KDQ-Tree,multivariate,signal_mv,0.0,,100
+no_drift,Energy distance,multivariate,signal_mv,0.06,,100
+no_drift,C2ST,multivariate,signal_mv,0.03,,100
+no_drift,HDDDM,multivariate,signal_mv,0.0,,100
+no_drift,Multivariate KS,multivariate,signal_mv,0.03,,100
+no_drift,NN two-sample,multivariate,signal_mv,0.06,,100
+no_drift,MDM,model-based,predictions,0.0,,100
+sudden_mean,PSI,univariate / distributional,signal,1.0,,100
+sudden_mean,KS,univariate / distributional,signal,1.0,,100
+sudden_mean,Jensen-Shannon,univariate / distributional,signal,1.0,,100
+sudden_mean,Hellinger,univariate / distributional,signal,1.0,,100
+sudden_mean,Total variation,univariate / distributional,signal,1.0,,100
+sudden_mean,Chi-square,univariate / distributional,signal,1.0,,100
+sudden_mean,Bhattacharyya,univariate / distributional,signal,1.0,,100
+sudden_mean,Wasserstein-1,univariate / distributional,signal,1.0,,100
+sudden_mean,Cramer-von Mises,univariate / distributional,signal,1.0,,100
+sudden_mean,ADWIN,univariate / sequential,signal_stream,1.0,112.5,100
+sudden_mean,Page-Hinkley,univariate / sequential,signal_stream,1.0,75.0,100
+sudden_mean,HDDM-A,univariate / sequential,error_stream,0.0,,100
+sudden_mean,CUSUM,univariate / sequential,signal_stream,0.87,83.0,100
+sudden_mean,ECDD,univariate / sequential,signal_stream,0.18,199.0,100
+sudden_mean,KSWIN,univariate / sequential,signal_stream,0.09,41.0,100
+sudden_mean,DDM,univariate / sequential,error_stream,0.01,562.0,100
+sudden_mean,EDDM,univariate / sequential,error_stream,0.48,408.0,100
+sudden_mean,RDDM,univariate / sequential,error_stream,0.0,,100
+sudden_mean,STEPD,univariate / sequential,error_stream,0.07,814.0,100
+sudden_mean,MMD,multivariate,signal_mv,1.0,,100
+sudden_mean,MMD (linear-time),multivariate,signal_mv,0.3,,100
+sudden_mean,PCA-CD,multivariate,signal_mv,0.4,,100
+sudden_mean,PCA reconstruction,multivariate,signal_mv,0.11,,100
+sudden_mean,KDQ-Tree,multivariate,signal_mv,0.0,,100
+sudden_mean,Energy distance,multivariate,signal_mv,1.0,,100
+sudden_mean,C2ST,multivariate,signal_mv,0.66,,100
+sudden_mean,HDDDM,multivariate,signal_mv,0.0,,100
+sudden_mean,Multivariate KS,multivariate,signal_mv,1.0,,100
+sudden_mean,NN two-sample,multivariate,signal_mv,0.99,,100
+sudden_mean,MDM,model-based,predictions,0.0,,100
+gradual_mean,PSI,univariate / distributional,signal,1.0,,100
+gradual_mean,KS,univariate / distributional,signal,1.0,,100
+gradual_mean,Jensen-Shannon,univariate / distributional,signal,1.0,,100
+gradual_mean,Hellinger,univariate / distributional,signal,1.0,,100
+gradual_mean,Total variation,univariate / distributional,signal,1.0,,100
+gradual_mean,Chi-square,univariate / distributional,signal,1.0,,100
+gradual_mean,Bhattacharyya,univariate / distributional,signal,1.0,,100
+gradual_mean,Wasserstein-1,univariate / distributional,signal,1.0,,100
+gradual_mean,Cramer-von Mises,univariate / distributional,signal,1.0,,100
+gradual_mean,ADWIN,univariate / sequential,signal_stream,1.0,422.0,100
+gradual_mean,Page-Hinkley,univariate / sequential,signal_stream,1.0,275.0,100
+gradual_mean,HDDM-A,univariate / sequential,error_stream,0.0,,100
+gradual_mean,CUSUM,univariate / sequential,signal_stream,1.0,488.5,100
+gradual_mean,ECDD,univariate / sequential,signal_stream,0.55,829.0,100
+gradual_mean,KSWIN,univariate / sequential,signal_stream,0.05,509.0,100
+gradual_mean,DDM,univariate / sequential,error_stream,0.02,592.0,100
+gradual_mean,EDDM,univariate / sequential,error_stream,0.48,412.5,100
+gradual_mean,RDDM,univariate / sequential,error_stream,0.01,622.0,100
+gradual_mean,STEPD,univariate / sequential,error_stream,0.08,814.5,100
+gradual_mean,MMD,multivariate,signal_mv,1.0,,100
+gradual_mean,MMD (linear-time),multivariate,signal_mv,0.43,,100
+gradual_mean,PCA-CD,multivariate,signal_mv,0.4,,100
+gradual_mean,PCA reconstruction,multivariate,signal_mv,0.16,,100
+gradual_mean,KDQ-Tree,multivariate,signal_mv,0.0,,100
+gradual_mean,Energy distance,multivariate,signal_mv,1.0,,100
+gradual_mean,C2ST,multivariate,signal_mv,0.58,,100
+gradual_mean,HDDDM,multivariate,signal_mv,0.0,,100
+gradual_mean,Multivariate KS,multivariate,signal_mv,1.0,,100
+gradual_mean,NN two-sample,multivariate,signal_mv,1.0,,100
+gradual_mean,MDM,model-based,predictions,0.0,,100
+variance,PSI,univariate / distributional,signal,1.0,,100
+variance,KS,univariate / distributional,signal,1.0,,100
+variance,Jensen-Shannon,univariate / distributional,signal,1.0,,100
+variance,Hellinger,univariate / distributional,signal,1.0,,100
+variance,Total variation,univariate / distributional,signal,1.0,,100
+variance,Chi-square,univariate / distributional,signal,1.0,,100
+variance,Bhattacharyya,univariate / distributional,signal,1.0,,100
+variance,Wasserstein-1,univariate / distributional,signal,1.0,,100
+variance,Cramer-von Mises,univariate / distributional,signal,1.0,,100
+variance,ADWIN,univariate / sequential,signal_stream,0.05,135.0,100
+variance,Page-Hinkley,univariate / sequential,signal_stream,0.6,308.0,100
+variance,HDDM-A,univariate / sequential,error_stream,0.0,,100
+variance,CUSUM,univariate / sequential,signal_stream,0.79,225.0,100
+variance,ECDD,univariate / sequential,signal_stream,0.33,162.0,100
+variance,KSWIN,univariate / sequential,signal_stream,0.04,439.0,100
+variance,DDM,univariate / sequential,error_stream,0.01,562.0,100
+variance,EDDM,univariate / sequential,error_stream,0.49,387.0,100
+variance,RDDM,univariate / sequential,error_stream,0.0,,100
+variance,STEPD,univariate / sequential,error_stream,0.08,815.5,100
+variance,MMD,multivariate,signal_mv,1.0,,100
+variance,MMD (linear-time),multivariate,signal_mv,0.11,,100
+variance,PCA-CD,multivariate,signal_mv,0.05,,100
+variance,PCA reconstruction,multivariate,signal_mv,0.82,,100
+variance,KDQ-Tree,multivariate,signal_mv,0.0,,100
+variance,Energy distance,multivariate,signal_mv,0.91,,100
+variance,C2ST,multivariate,signal_mv,0.63,,100
+variance,HDDDM,multivariate,signal_mv,0.0,,100
+variance,Multivariate KS,multivariate,signal_mv,0.61,,100
+variance,NN two-sample,multivariate,signal_mv,1.0,,100
+variance,MDM,model-based,predictions,0.0,,100
+correlation,PSI,univariate / distributional,signal,0.0,,100
+correlation,KS,univariate / distributional,signal,0.04,,100
+correlation,Jensen-Shannon,univariate / distributional,signal,0.0,,100
+correlation,Hellinger,univariate / distributional,signal,0.06,,100
+correlation,Total variation,univariate / distributional,signal,0.0,,100
+correlation,Chi-square,univariate / distributional,signal,0.0,,100
+correlation,Bhattacharyya,univariate / distributional,signal,0.06,,100
+correlation,Wasserstein-1,univariate / distributional,signal,0.0,,100
+correlation,Cramer-von Mises,univariate / distributional,signal,0.02,,100
+correlation,ADWIN,univariate / sequential,signal_stream,0.0,,100
+correlation,Page-Hinkley,univariate / sequential,signal_stream,0.34,282.0,100
+correlation,HDDM-A,univariate / sequential,error_stream,0.0,,100
+correlation,CUSUM,univariate / sequential,signal_stream,0.17,254.0,100
+correlation,ECDD,univariate / sequential,signal_stream,0.01,770.0,100
+correlation,KSWIN,univariate / sequential,signal_stream,0.04,439.0,100
+correlation,DDM,univariate / sequential,error_stream,0.02,614.0,100
+correlation,EDDM,univariate / sequential,error_stream,0.5,471.5,100
+correlation,RDDM,univariate / sequential,error_stream,0.01,662.0,100
+correlation,STEPD,univariate / sequential,error_stream,0.09,814.0,100
+correlation,MMD,multivariate,signal_mv,1.0,,100
+correlation,MMD (linear-time),multivariate,signal_mv,0.08,,100
+correlation,PCA-CD,multivariate,signal_mv,0.23,,100
+correlation,PCA reconstruction,multivariate,signal_mv,0.45,,100
+correlation,KDQ-Tree,multivariate,signal_mv,0.96,,100
+correlation,Energy distance,multivariate,signal_mv,0.95,,100
+correlation,C2ST,multivariate,signal_mv,1.0,,100
+correlation,HDDDM,multivariate,signal_mv,0.0,,100
+correlation,Multivariate KS,multivariate,signal_mv,0.5,,100
+correlation,NN two-sample,multivariate,signal_mv,1.0,,100
+correlation,MDM,model-based,predictions,0.0,,100
+concept,PSI,univariate / distributional,signal,0.0,,100
+concept,KS,univariate / distributional,signal,0.04,,100
+concept,Jensen-Shannon,univariate / distributional,signal,0.0,,100
+concept,Hellinger,univariate / distributional,signal,0.06,,100
+concept,Total variation,univariate / distributional,signal,0.0,,100
+concept,Chi-square,univariate / distributional,signal,0.0,,100
+concept,Bhattacharyya,univariate / distributional,signal,0.06,,100
+concept,Wasserstein-1,univariate / distributional,signal,0.0,,100
+concept,Cramer-von Mises,univariate / distributional,signal,0.02,,100
+concept,ADWIN,univariate / sequential,signal_stream,0.0,,100
+concept,Page-Hinkley,univariate / sequential,signal_stream,0.34,282.0,100
+concept,HDDM-A,univariate / sequential,error_stream,1.0,305.5,100
+concept,CUSUM,univariate / sequential,signal_stream,0.17,254.0,100
+concept,ECDD,univariate / sequential,signal_stream,0.01,770.0,100
+concept,KSWIN,univariate / sequential,signal_stream,0.04,439.0,100
+concept,DDM,univariate / sequential,error_stream,0.91,198.0,100
+concept,EDDM,univariate / sequential,error_stream,1.0,80.5,100
+concept,RDDM,univariate / sequential,error_stream,0.99,188.0,100
+concept,STEPD,univariate / sequential,error_stream,0.97,84.0,100
+concept,MMD,multivariate,signal_mv,0.04,,100
+concept,MMD (linear-time),multivariate,signal_mv,0.07,,100
+concept,PCA-CD,multivariate,signal_mv,0.0,,100
+concept,PCA reconstruction,multivariate,signal_mv,0.05,,100
+concept,KDQ-Tree,multivariate,signal_mv,0.0,,100
+concept,Energy distance,multivariate,signal_mv,0.06,,100
+concept,C2ST,multivariate,signal_mv,0.03,,100
+concept,HDDDM,multivariate,signal_mv,0.0,,100
+concept,Multivariate KS,multivariate,signal_mv,0.03,,100
+concept,NN two-sample,multivariate,signal_mv,0.06,,100
+concept,MDM,model-based,predictions,0.0,,100
+model_divergence,PSI,univariate / distributional,signal,0.0,,100
+model_divergence,KS,univariate / distributional,signal,0.04,,100
+model_divergence,Jensen-Shannon,univariate / distributional,signal,0.0,,100
+model_divergence,Hellinger,univariate / distributional,signal,0.06,,100
+model_divergence,Total variation,univariate / distributional,signal,0.0,,100
+model_divergence,Chi-square,univariate / distributional,signal,0.0,,100
+model_divergence,Bhattacharyya,univariate / distributional,signal,0.06,,100
+model_divergence,Wasserstein-1,univariate / distributional,signal,0.0,,100
+model_divergence,Cramer-von Mises,univariate / distributional,signal,0.02,,100
+model_divergence,ADWIN,univariate / sequential,signal_stream,0.0,,100
+model_divergence,Page-Hinkley,univariate / sequential,signal_stream,0.34,282.0,100
+model_divergence,HDDM-A,univariate / sequential,error_stream,0.0,,100
+model_divergence,CUSUM,univariate / sequential,signal_stream,0.17,254.0,100
+model_divergence,ECDD,univariate / sequential,signal_stream,0.01,770.0,100
+model_divergence,KSWIN,univariate / sequential,signal_stream,0.04,439.0,100
+model_divergence,DDM,univariate / sequential,error_stream,0.07,880.0,100
+model_divergence,EDDM,univariate / sequential,error_stream,0.87,282.0,100
+model_divergence,RDDM,univariate / sequential,error_stream,0.05,886.0,100
+model_divergence,STEPD,univariate / sequential,error_stream,0.22,717.5,100
+model_divergence,MMD,multivariate,signal_mv,0.04,,100
+model_divergence,MMD (linear-time),multivariate,signal_mv,0.07,,100
+model_divergence,PCA-CD,multivariate,signal_mv,0.0,,100
+model_divergence,PCA reconstruction,multivariate,signal_mv,0.05,,100
+model_divergence,KDQ-Tree,multivariate,signal_mv,0.0,,100
+model_divergence,Energy distance,multivariate,signal_mv,0.06,,100
+model_divergence,C2ST,multivariate,signal_mv,0.03,,100
+model_divergence,HDDDM,multivariate,signal_mv,0.0,,100
+model_divergence,Multivariate KS,multivariate,signal_mv,0.03,,100
+model_divergence,NN two-sample,multivariate,signal_mv,0.06,,100
+model_divergence,MDM,model-based,predictions,1.0,,100

@@ -22,11 +22,17 @@ inputs:
 
 parameters:
   gamma:
-    description: "Bandwidth parameter for the RBF kernel."
+    description: "Bandwidth parameter for the RBF kernel (float or 'median', the default median-distance heuristic)."
   threshold:
     description: >
-      Drift threshold for the MMD score. A higher score suggests greater 
-      discrepancy between distributions.
+      Optional fixed drift threshold on the MMD score. When None (default),
+      the decision is a permutation test with significance level alpha.
+  alpha:
+    description: "Significance level of the permutation test (default 0.05)."
+  n_permutations:
+    description: "Number of label permutations of the permutation test (default 100)."
+  seed:
+    description: "Seed of the random permutations, for reproducible decisions."
 
 output:
   description: >

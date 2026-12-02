@@ -1,5 +1,5 @@
 # Cramer-von Mises (2-sample)
-The **Cramer-von Mises (2-sample)** detector is a univariate, distributional drift detector. It measures the mean squared gap between the two empirical cumulative distribution functions (ECDFs). It compares a *reference* dataset (for example the training distribution of one feature) against a *test* dataset (recent live data) and flags drift when the distance exceeds a threshold.
+The **Cramer-von Mises (2-sample)** detector is a univariate, distributional drift detector. It computes the standard two-sample Cramer-von Mises statistic `T = n m / (n + m) * mean((F_ref - F_test)^2)` over the pooled sample, where `F` are the empirical cumulative distribution functions (ECDFs). The default threshold `0.461` is the asymptotic critical value of `T` at the 5 % level (Anderson, 1962), so it does not depend on the sample sizes. It compares a *reference* dataset (for example the training distribution of one feature) against a *test* dataset (recent live data) and flags drift when the distance exceeds a threshold.
 
 The score is `0` for identical samples and increases with any location, scale or shape difference. It is computed directly from the raw samples (no binning).
 
@@ -13,7 +13,7 @@ Like all detectors in the package, it supports three usage patterns:
 
 | Parameter | Default | Meaning |
 | --- | --- | --- |
-| `threshold` | `0.05` | drift is flagged when `score >= threshold` |
+| `threshold` | `0.461` | drift is flagged when `score >= threshold` |
 | `bins` | `20` | number of histogram bins used to estimate the two distributions |
 | `epsilon` | `1e-8` | smoothing added to empty bins to avoid division by zero |
 | `online` | `False` | when `True`, test data is accumulated across `calculate()` calls |

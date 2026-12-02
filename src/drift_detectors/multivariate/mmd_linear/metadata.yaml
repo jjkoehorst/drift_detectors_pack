@@ -18,7 +18,9 @@ parameters:
   gamma:
     description: "RBF bandwidth (float or 'median')."
   threshold:
-    description: "Drift threshold on the MMD^2 estimate."
+    description: "Optional fixed drift threshold on the MMD^2 estimate. When None (default), the decision is a one-sided z-test with level alpha."
+  alpha:
+    description: "Significance level of the z-test on the linear-time statistic (default 0.05)."
 
 output:
   description: >
