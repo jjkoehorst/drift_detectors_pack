@@ -5,7 +5,7 @@ import unittest
 import numpy as np
 
 sys.path.insert(0, os.path.join(".."))
-from drift_detectors.multivariate.mmd.detector import MMDDetector
+from drift_detectors.multivariate.mmd.detector import MMD, MMDDetector
 
 
 class TestMMDDetector(unittest.TestCase):
@@ -50,6 +50,19 @@ class TestMMDDetector(unittest.TestCase):
         self.assertIn("test_size", result.details)
         self.assertAlmostEqual(result.details["gamma"], 1.0)
         self.assertAlmostEqual(result.details["threshold"], 0.01)
+
+    def test_default_permutation_test(self):
+        # MMD() defaults: median-heuristic gamma + permutation p-value
+        rng = np.random.default_rng(0)
+        ref = rng.normal(0, 1, size=(200, 3))
+        detector = MMD(reference_data=ref)
+        shifted = detector.calculate(rng.normal(1.0, 1, size=(200, 3)))
+        same = detector.calculate(rng.normal(0, 1, size=(200, 3)))
+        self.assertTrue(shifted.drift)
+        self.assertLess(shifted.details["p_value"], 0.05)
+        self.assertFalse(same.drift)
+        self.assertGreater(same.details["p_value"], 0.05)
+        self.assertIsNone(shifted.details["threshold"])
 
 
 if __name__ == "__main__":
