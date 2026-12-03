@@ -1,12 +1,24 @@
 """Unit tests for ModelDisagreementMetric (v0.4.0 predictions API + pluggable metrics)."""
-import numpy as np
 import unittest
 
+import numpy as _np
+import numpy as np
+import pytest as _pytest
+
+from drift_detectors import ACFDivergence as _ACF
+from drift_detectors import LaggedCorrelationDisagreement as _Lag
+from drift_detectors import ModelDisagreementMetric as _MDM
+from drift_detectors import MSEDisagreement as _MSE
+from drift_detectors import PearsonDisagreement as _P
+from drift_detectors import SpearmanDisagreement as _S
+from drift_detectors.model_based.disagreement_metrics import (
+    DisagreementMetric,
+    MSEDisagreement,
+    PearsonDisagreement,
+    SpearmanDisagreement,
+)
 from drift_detectors.model_based.model_disagreement.detector import (
     ModelDisagreementMetric,
-)
-from drift_detectors.model_based.disagreement_metrics import (
-    MSEDisagreement, PearsonDisagreement, SpearmanDisagreement, DisagreementMetric,
 )
 from drift_detectors.utility.drift_detection_output import ScoreDriftResult
 
@@ -87,7 +99,7 @@ class TestModelDisagreementMetric(unittest.TestCase):
     def test_pairwise_matrix_shape(self) -> None:
         preds = [self._y(s) for s in (0.1, 0.5, 1.0, 0.3)]
         res = ModelDisagreementMetric().calculate(predictions=preds)
-        for m, mat in res.details["pairwise"].items():
+        for mat in res.details["pairwise"].values():
             arr = np.asarray(mat)
             self.assertEqual(arr.shape, (4, 4))
             self.assertTrue(np.allclose(arr, arr.T))
@@ -130,19 +142,6 @@ if __name__ == "__main__":
 
 
 # ---------------------------------------------------------------- 0.5.2
-import numpy as _np
-import pytest as _pytest
-
-from drift_detectors import (
-    ACFDivergence as _ACF,
-    LaggedCorrelationDisagreement as _Lag,
-    ModelDisagreementMetric as _MDM,
-    MSEDisagreement as _MSE,
-    PearsonDisagreement as _P,
-    SpearmanDisagreement as _S,
-)
-
-
 def _flat_and_ramp(n=50):
     t = _np.linspace(0.0, 1.0, n)
     return _np.zeros(n), 0.01 * t           # lag phase: one model constant, the other almost

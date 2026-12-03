@@ -1,11 +1,11 @@
-import unittest
-import numpy as np
-import sys
 import os
+import sys
+import unittest
+
+import numpy as np
 
 sys.path.insert(0, os.path.join(".."))
 from drift_detectors.multivariate.mmd.detector import MMDDetector
-from drift_detectors.utility.drift_detection_output import ScoreDriftResult
 
 
 class TestMMDDetector(unittest.TestCase):

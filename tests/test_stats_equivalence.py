@@ -24,7 +24,8 @@ skl_dec = pytest.importorskip("sklearn.decomposition", reason="scikit-learn not 
 
 
 def test_rbf_kernel_matches_sklearn():
-    X = rng.normal(size=(30, 4)); Y = rng.normal(size=(20, 4))
+    X = rng.normal(size=(30, 4))
+    Y = rng.normal(size=(20, 4))
     for gamma in (0.1, 1.0, 3.7):
         assert np.allclose(_stats.rbf_kernel(X, Y, gamma),
                            skl_pw.rbf_kernel(X, Y, gamma=gamma), atol=1e-12)
@@ -72,11 +73,12 @@ def test_fisher_matches_scipy():
 
 def test_knn_indices_match_kdtree_neighbour_sets():
     spatial = pytest.importorskip("scipy.spatial")
-    data = rng.normal(size=(120, 3)); q = data[:10]
+    data = rng.normal(size=(120, 3))
+    q = data[:10]
     k = 15
     ours = _stats.knn_indices(data, q, k)
     tree = spatial.KDTree(data).query(q, k=k)[1]
-    for a, b in zip(ours, tree):
+    for a, b in zip(ours, tree, strict=True):
         assert set(a.tolist()) == set(b.tolist())   # same neighbours (tie order may differ)
 
 

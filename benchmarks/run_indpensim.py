@@ -20,7 +20,6 @@ from benchmarks.indpensim import (
 )
 from benchmarks.runner import BenchmarkRunner, discover_default_detectors
 
-
 UNIVARIATE_DETECTORS = ["PSI", "KS", "ADWIN", "PageHinkley", "HDDM-A"]
 MULTIVARIATE_DETECTORS = ["MMD", "PCA-CD", "KDQ-Tree"]
 

@@ -12,9 +12,11 @@ Run with:
     python -m use_cases.IndPenSim.experiments.run_experiment_1
 """
 from __future__ import annotations
+
 import json
 import sys
 from pathlib import Path
+
 import numpy as np
 import pandas as pd
 
@@ -24,7 +26,7 @@ REPO = CASE.parent.parent
 sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(REPO / "src"))
 
-from drift_detectors import PSI, KSDetector, MMDDetector, PCA_CD, KDQTree
+from drift_detectors import PCA_CD, PSI, KDQTree, KSDetector, MMDDetector  # noqa: E402 (needs sys.path above)
 
 CSV       = CASE / "data" / "100_Batches_IndPenSim_V3.1.csv"
 OUT_UNI   = CASE / "results" / "expA_per_phase.json"
@@ -91,7 +93,8 @@ def main():
             for k, col in PREDICTORS.items():
                 test = df[(df[BATCH_COL] == b) & (df[TIME_COL] >= t0) & (df[TIME_COL] < t1)][col].dropna().to_numpy()
                 if test.size < 30 or ref_per[k].size < 30:
-                    row[f"PSI_{k}"] = float("nan"); row[f"KS_{k}"] = float("nan")
+                    row[f"PSI_{k}"] = float("nan")
+                    row[f"KS_{k}"] = float("nan")
                     continue
                 row[f"PSI_{k}"] = float(PSI().calculate(test, ref_per[k]).score)
                 row[f"KS_{k}"]  = float(KSDetector().calculate(test, ref_per[k]).score)

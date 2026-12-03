@@ -7,7 +7,6 @@ constrained environment of this study (no scikit-learn / no R).
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import List, Optional
 
 import numpy as np
 
@@ -24,13 +23,13 @@ def _mse(y: np.ndarray) -> float:
 class _Node:
     feature: int = -1          # split feature index, -1 if leaf
     threshold: float = 0.0     # split threshold
-    left: Optional["_Node"] = None
-    right: Optional["_Node"] = None
+    left: _Node | None = None
+    right: _Node | None = None
     value: float = 0.0         # leaf prediction (for CART)
     # M5 / CUBIST: optional linear model at leaf
-    coef: Optional[np.ndarray] = None
+    coef: np.ndarray | None = None
     intercept: float = 0.0
-    feature_subset: Optional[np.ndarray] = None  # for linear leaves
+    feature_subset: np.ndarray | None = None  # for linear leaves
 
 
 def _best_split(X: np.ndarray, y: np.ndarray, feature_subset: np.ndarray, min_leaf: int):
@@ -63,13 +62,13 @@ class CART:
     """Regression tree (CART) — recursive binary splits minimising MSE."""
 
     def __init__(self, max_depth: int = 8, min_samples_leaf: int = 50,
-                 max_features: Optional[int] = None, seed: int = 0):
+                 max_features: int | None = None, seed: int = 0):
         self.max_depth = int(max_depth)
         self.min_samples_leaf = int(min_samples_leaf)
         self.max_features = max_features
         self._rng = np.random.default_rng(seed)
 
-    def fit(self, X: np.ndarray, y: np.ndarray) -> "CART":
+    def fit(self, X: np.ndarray, y: np.ndarray) -> CART:
         self._n_features = X.shape[1]
         self.root = self._build(X, y, depth=0)
         return self
@@ -114,7 +113,7 @@ class RandomForest:
     """Bag of CART trees with random feature subsampling at each split."""
 
     def __init__(self, n_trees: int = 25, max_depth: int = 8,
-                 min_samples_leaf: int = 50, max_features: Optional[int] = None,
+                 min_samples_leaf: int = 50, max_features: int | None = None,
                  seed: int = 0):
         self.n_trees = int(n_trees)
         self.max_depth = int(max_depth)
@@ -129,7 +128,7 @@ class RandomForest:
             self.max_features = max(1, int(np.sqrt(n_feat)))
         self.trees_ = []
         n = len(y)
-        for k in range(self.n_trees):
+        for _ in range(self.n_trees):
             idx = rng.integers(0, n, size=n)
             t = CART(
                 max_depth=self.max_depth,
@@ -164,8 +163,9 @@ class M5:
         sd = np.where(sd > 1e-12, sd, 1.0)
         Xs = (X - mu) / sd
         Xa = np.hstack([Xs, np.ones((len(X), 1))])
-        I = np.eye(Xa.shape[1]) * self.alpha; I[-1, -1] = 0
-        w = np.linalg.solve(Xa.T @ Xa + I, Xa.T @ y)
+        ridge = np.eye(Xa.shape[1]) * self.alpha
+        ridge[-1, -1] = 0  # don't penalise the intercept
+        w = np.linalg.solve(Xa.T @ Xa + ridge, Xa.T @ y)
         return mu, sd, w
 
     def _build(self, X, y, depth):
@@ -245,8 +245,9 @@ class CUBIST:
         sd = np.where(sd > 1e-12, sd, 1.0)
         Xs = (X - mu) / sd
         Xa = np.hstack([Xs, np.ones((len(X), 1))])
-        I = np.eye(Xa.shape[1]) * self._global_alpha; I[-1, -1] = 0
-        self._global = (mu, sd, np.linalg.solve(Xa.T @ Xa + I, Xa.T @ y))
+        ridge = np.eye(Xa.shape[1]) * self._global_alpha
+        ridge[-1, -1] = 0  # don't penalise the intercept
+        self._global = (mu, sd, np.linalg.solve(Xa.T @ Xa + ridge, Xa.T @ y))
         return self
 
     def _collect(self, node, conds):
@@ -259,8 +260,10 @@ class CUBIST:
 
     def _matches(self, x, conds):
         for f, op, t in conds:
-            if op == "<=" and not (x[f] <= t): return False
-            if op == ">"  and not (x[f] >  t): return False
+            if op == "<=" and not (x[f] <= t):
+                return False
+            if op == ">" and not (x[f] > t):
+                return False
         return True
 
     def predict(self, X):
@@ -290,7 +293,8 @@ class CUBIST:
                 ys.append(float(np.append(xs, 1.0) @ w))
                 ws.append(weight)
             if ys:
-                ys = np.asarray(ys); ws = np.asarray(ws)
+                ys = np.asarray(ys)
+                ws = np.asarray(ws)
                 out[i] = float(np.sum(ys * ws) / np.sum(ws))
             else:
                 mu, sd, w = self._global

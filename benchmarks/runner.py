@@ -18,9 +18,10 @@ from __future__ import annotations
 import csv
 import time
 import tracemalloc
-from dataclasses import asdict, dataclass, field
+from collections.abc import Callable, Iterable, Sequence
+from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Callable, Dict, Iterable, List, Optional, Sequence, Tuple
+from typing import Any
 
 import numpy as np
 
@@ -29,12 +30,12 @@ import numpy as np
 class BenchmarkResult:
     detector: str
     case_id: str
-    expected_drift: Optional[bool]
+    expected_drift: bool | None
     detected_drift: bool
-    score: Optional[float]
+    score: float | None
     runtime_ms: float
     peak_memory_kb: float
-    details: Dict[str, Any] = field(default_factory=dict)
+    details: dict[str, Any] = field(default_factory=dict)
 
     @property
     def outcome(self) -> str:
@@ -60,8 +61,8 @@ class BenchmarkCase:
     case_id: str
     reference: np.ndarray
     test: np.ndarray
-    expected_drift: Optional[bool] = None
-    metadata: Dict[str, Any] = field(default_factory=dict)
+    expected_drift: bool | None = None
+    metadata: dict[str, Any] = field(default_factory=dict)
 
 
 class BenchmarkRunner:
@@ -69,15 +70,15 @@ class BenchmarkRunner:
 
     def __init__(
         self,
-        detectors: Dict[str, DetectorFactory],
+        detectors: dict[str, DetectorFactory],
         cases: Sequence[BenchmarkCase],
     ) -> None:
         self._detectors = dict(detectors)
         self._cases = list(cases)
-        self._results: List[BenchmarkResult] = []
+        self._results: list[BenchmarkResult] = []
 
     # ------------------------------------------------------------------ runtime
-    def run(self) -> List[BenchmarkResult]:
+    def run(self) -> list[BenchmarkResult]:
         self._results = []
         for case in self._cases:
             for det_name, factory in self._detectors.items():
@@ -85,7 +86,7 @@ class BenchmarkRunner:
         return list(self._results)
 
     @property
-    def results(self) -> List[BenchmarkResult]:
+    def results(self) -> list[BenchmarkResult]:
         return list(self._results)
 
     # ------------------------------------------------------------------- export
@@ -110,9 +111,9 @@ class BenchmarkRunner:
                 ])
         return path
 
-    def summary_by_detector(self) -> Dict[str, Dict[str, Any]]:
+    def summary_by_detector(self) -> dict[str, dict[str, Any]]:
         """Aggregate counts and timing per detector."""
-        out: Dict[str, Dict[str, Any]] = {}
+        out: dict[str, dict[str, Any]] = {}
         for r in self._results:
             d = out.setdefault(r.detector, {
                 "n": 0, "TP": 0, "FP": 0, "TN": 0, "FN": 0,
@@ -170,17 +171,17 @@ class BenchmarkRunner:
         )
 
 
-def discover_default_detectors() -> Dict[str, DetectorFactory]:
+def discover_default_detectors() -> dict[str, DetectorFactory]:
     """Return the standard catalogue of detector factories shipped with the package."""
     from drift_detectors import (
-        Adwin,
         EDDM,
         HDDM_A,
+        PCA_CD,
+        PSI,
+        Adwin,
         KDQTree,
         KSDetector,
         MMDDetector,
-        PCA_CD,
-        PSI,
         PageHinkley,
     )
 
@@ -198,8 +199,8 @@ def discover_default_detectors() -> Dict[str, DetectorFactory]:
 
 
 def cases_from_pairs(
-    pairs: Iterable[Tuple[str, np.ndarray, np.ndarray, Optional[bool]]],
-) -> List[BenchmarkCase]:
+    pairs: Iterable[tuple[str, np.ndarray, np.ndarray, bool | None]],
+) -> list[BenchmarkCase]:
     """Convenience constructor: build ``BenchmarkCase`` objects from raw tuples."""
     return [
         BenchmarkCase(case_id=cid, reference=ref, test=tst, expected_drift=lbl)

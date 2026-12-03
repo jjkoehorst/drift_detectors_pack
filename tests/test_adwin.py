@@ -1,7 +1,8 @@
-import unittest
-import numpy as np
 import os
 import sys
+import unittest
+
+import numpy as np
 
 sys.path.insert(0, os.path.join(".."))
 
@@ -48,7 +49,7 @@ class TestAdwin(unittest.TestCase):
             np.random.normal(3, 1, 400)
         ])
         drift_found = False
-        for i, val in enumerate(stream):
+        for val in stream:
             result = self.online_detector.calculate(test_data=[val])
             if result.drift:
                 drift_found = True

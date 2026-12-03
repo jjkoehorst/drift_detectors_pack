@@ -53,7 +53,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install ruff mypy
       - name: Ruff
-        run: ruff check src/drift_detectors
+        run: ruff check .
       - name: MyPy
         run: mypy --ignore-missing-imports src/drift_detectors
 

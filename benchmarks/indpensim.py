@@ -2,9 +2,8 @@
 
 from __future__ import annotations
 
-import os
+from collections.abc import Sequence
 from pathlib import Path
-from typing import Dict, List, Optional, Sequence
 
 import numpy as np
 
@@ -43,19 +42,17 @@ def _read_batch_csv(path: Path) -> pd.DataFrame:
     return df
 
 
-def load_indpensim_batches(directory: Path) -> Dict[str, pd.DataFrame]:
-    out: Dict[str, pd.DataFrame] = {}
+def load_indpensim_batches(directory: Path) -> dict[str, pd.DataFrame]:
+    out: dict[str, pd.DataFrame] = {}
     for path in sorted(Path(directory).glob("batch_*.csv")):
         out[path.stem] = _read_batch_csv(path)
     return out
 
 
-def _expected_drift_label(ref_id: str, test_id: str) -> Optional[bool]:
+def _expected_drift_label(ref_id: str, test_id: str) -> bool | None:
     ref_num = ref_id.replace("batch_", "").replace(".0", "")
     test_num = test_id.replace("batch_", "").replace(".0", "")
-    if ref_num == test_num:
-        return False
-    return True
+    return ref_num != test_num
 
 
 def build_univariate_cases(
@@ -64,11 +61,11 @@ def build_univariate_cases(
     reference_dir: Path = DEFAULT_REF_DIR,
     test_dir: Path = DEFAULT_TEST_DIR,
     include_self_split_negatives: bool = True,
-) -> List[BenchmarkCase]:
+) -> list[BenchmarkCase]:
     refs = load_indpensim_batches(reference_dir)
     tests = load_indpensim_batches(test_dir)
 
-    cases: List[BenchmarkCase] = []
+    cases: list[BenchmarkCase] = []
     for ref_id, ref_df in refs.items():
         if variable not in ref_df.columns:
             continue
@@ -121,11 +118,11 @@ def build_multivariate_cases(
     reference_dir: Path = DEFAULT_REF_DIR,
     test_dir: Path = DEFAULT_TEST_DIR,
     include_self_split_negatives: bool = True,
-) -> List[BenchmarkCase]:
+) -> list[BenchmarkCase]:
     refs = load_indpensim_batches(reference_dir)
     tests = load_indpensim_batches(test_dir)
 
-    def _stack(df: pd.DataFrame) -> Optional[np.ndarray]:
+    def _stack(df: pd.DataFrame) -> np.ndarray | None:
         cols = [v for v in variables if v in df.columns]
         if not cols:
             return None
@@ -134,7 +131,7 @@ def build_multivariate_cases(
             return None
         return sub.to_numpy(dtype=float)
 
-    cases: List[BenchmarkCase] = []
+    cases: list[BenchmarkCase] = []
     for ref_id, ref_df in refs.items():
         ref_arr = _stack(ref_df)
         if ref_arr is None:

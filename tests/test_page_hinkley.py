@@ -1,5 +1,6 @@
-import numpy as np
 import unittest
+
+import numpy as np
 
 from drift_detectors.univariate.page_hinkley.detector import PageHinkley
 from drift_detectors.utility.drift_detection_output import StreamingDriftResult

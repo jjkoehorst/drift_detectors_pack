@@ -18,6 +18,7 @@ Usage (from the repo root):
     python tools/cleanup.py
 """
 from __future__ import annotations
+
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent

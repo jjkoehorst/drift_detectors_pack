@@ -29,7 +29,9 @@ def _shift(s, D):
     # in-subspace mean shift; the others detect a mean/location shift.
     r = np.random.default_rng(s + 200)
     if D is PCAReconstruction:
-        x = r.normal(0, 1, (300, 4)); x[:, 2:] *= 2.5; return x
+        x = r.normal(0, 1, (300, 4))
+        x[:, 2:] *= 2.5
+        return x
     return r.normal(0.7, 1, (300, 4))
 
 

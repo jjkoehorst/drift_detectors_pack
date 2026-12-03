@@ -14,12 +14,14 @@ Requires:
     via use_cases/IndPenSim/data/download_indpensim.py)
 """
 from __future__ import annotations
+
 import argparse
 from pathlib import Path
+
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
@@ -81,7 +83,7 @@ def main():
     fig, axes = plt.subplots(4, 2, figsize=(11, 10.5), sharex=True)
     colours = {"Aer": "tab:orange", "Fs": "tab:blue", "DO2": "tab:green"}
 
-    for ax, b in zip(axes.flat, batches):
+    for ax, b in zip(axes.flat, batches, strict=False):
         sub = df[df[BATCH_COL] == b]
         t = sub[TIME_COL].to_numpy()
         for k in ("Aer", "Fs", "DO2"):
@@ -95,7 +97,8 @@ def main():
                        alpha=0.18)
         title = f"batch {b} ({BATCH_LABEL[b]})"
         ax.set_title(title, fontsize=9)
-        ax.tick_params(axis="both", labelsize=8); ax2.tick_params(axis="both", labelsize=8)
+        ax.tick_params(axis="both", labelsize=8)
+        ax2.tick_params(axis="both", labelsize=8)
         ax.set_ylabel("Aer / Fs (L/h)\nDO2 (mg/L)", fontsize=7)
         ax2.set_ylabel("Pen (g/L)", fontsize=7)
 

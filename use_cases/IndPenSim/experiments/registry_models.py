@@ -27,10 +27,10 @@ tensorflow>=2.18 (the LSTM). Install with::
 """
 from __future__ import annotations
 
-import joblib
 from dataclasses import dataclass
 from pathlib import Path
 
+import joblib
 import numpy as np
 import yaml
 

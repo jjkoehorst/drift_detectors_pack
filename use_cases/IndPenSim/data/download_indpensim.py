@@ -14,6 +14,7 @@ Reference:   Goldrick, S. et al. (2019). Modern day monitoring and control
              process. Comp. Chem. Eng. 130, 106471.
 """
 from __future__ import annotations
+
 import argparse
 import sys
 from pathlib import Path
@@ -50,7 +51,7 @@ def main():
     except Exception as e:
         print(f"\nautomatic download failed: {e}")
         print("Please download manually:")
-        print(f"  https://data.mendeley.com/datasets/pdnjz7zz5x/1")
+        print("  https://data.mendeley.com/datasets/pdnjz7zz5x/1")
         print(f"  then save 100_Batches_IndPenSim_V3.1.csv to {out}")
         sys.exit(1)
     print(f"done. {out.stat().st_size / 1e6:.1f} MB")
